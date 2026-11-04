@@ -1,0 +1,6 @@
+# Persönliche Daten aus dem Kalender und eigene Einstellungen
+kickbox-data.js
+kickbox-export.json
+kickbox.local.sh
+__pycache__/
+.DS_Store
