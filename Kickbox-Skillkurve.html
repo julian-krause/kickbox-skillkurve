@@ -1,0 +1,1837 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kickbox-Skillkurve</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: eine Spalte. Oben die Lage in vier Kacheln, dann die Kurve über die volle Breite,
+   darunter Wochenrhythmus neben dem Import, ganz unten die Einträge. */
+:root {
+  --bg: #F3F5F8;
+  --panel: #FFFFFF;
+  --ink: #0E1420;
+  --ink-2: #465061;
+  --muted: #737C8D;
+  --line: #E3E7EE;
+  --axis: #C3CAD6;
+  --border: rgba(14, 20, 32, .09);
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --accent-soft: rgba(42, 120, 214, .10);
+  --band-1: rgba(42, 120, 214, .045);
+  --band-2: rgba(42, 120, 214, .10);
+  --band-3: rgba(42, 120, 214, .17);
+  --ok: #006300;
+  --bad: #b42f2f;
+  --s-1: #2a78d6;
+  --s-2: #eb6834;
+  --s-3: #1baf7a;
+  --s-7: #6250d6;
+  --heat-0: #E9EDF3;
+  --heat-1: #86b6ef;
+  --heat-2: #2a78d6;
+  --st-good: #0ca30c;
+  --st-warn: #fab219;
+  --st-crit: #d03b3b;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0E13;
+    --panel: #141921;
+    --ink: #EDF0F5;
+    --ink-2: #B4BCC9;
+    --muted: #858E9E;
+    --line: #232A35;
+    --axis: #384150;
+    --border: rgba(255, 255, 255, .08);
+    --accent: #3987e5;
+    --accent-ink: #86b6ef;
+    --accent-soft: rgba(57, 135, 229, .16);
+    --band-1: rgba(57, 135, 229, .06);
+    --band-2: rgba(57, 135, 229, .12);
+    --band-3: rgba(57, 135, 229, .20);
+    --ok: #0ca30c;
+    --bad: #e66767;
+    --s-1: #3987e5;
+    --s-2: #d95926;
+    --s-3: #199e70;
+    --s-7: #9085e9;
+    --heat-0: #1E242E;
+    --heat-1: #1c5cab;
+    --heat-2: #6da7ec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0E13;
+  --panel: #141921;
+  --ink: #EDF0F5;
+  --ink-2: #B4BCC9;
+  --muted: #858E9E;
+  --line: #232A35;
+  --axis: #384150;
+  --border: rgba(255, 255, 255, .08);
+  --accent: #3987e5;
+  --accent-ink: #86b6ef;
+  --accent-soft: rgba(57, 135, 229, .16);
+  --band-1: rgba(57, 135, 229, .06);
+  --band-2: rgba(57, 135, 229, .12);
+  --band-3: rgba(57, 135, 229, .20);
+  --ok: #0ca30c;
+  --bad: #e66767;
+  --s-1: #3987e5;
+  --s-2: #d95926;
+  --s-3: #199e70;
+  --s-7: #9085e9;
+  --heat-0: #1E242E;
+  --heat-1: #1c5cab;
+  --heat-2: #6da7ec;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+  display: grid;
+  gap: 16px;
+}
+
+/* Kopf */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; padding-bottom: 4px; }
+.eyebrow { margin: 0 0 2px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: .01em; text-wrap: balance; }
+.status { margin: 0; font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.status[data-state="ok"] .dot { background: var(--ok); }
+.status[data-state="wait"] .dot { background: var(--axis); }
+.status[data-state="bad"] .dot { background: var(--bad); }
+.top-right { display: grid; justify-items: end; gap: 6px; }
+.top-right .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.top-right .msg { min-height: 0; text-align: right; max-width: 420px; }
+.btn-primary:not(:disabled):hover { background: var(--accent-ink); }
+
+/* Kacheln */
+.kpis { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 12px; }
+.kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; display: grid; align-content: start; gap: 4px; min-width: 0; }
+.kpi-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.kpi-value { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1.05; }
+.kpi-value small { font-size: .55em; font-weight: 500; color: var(--ink-2); margin-left: 2px; }
+.kpi-sub { font-size: 13px; color: var(--ink-2); }
+.kpi-hero .kpi-value { font-size: 56px; color: var(--accent-ink); }
+.pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); }
+.track { position: relative; height: 10px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--accent-soft); }
+.track-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
+.track .sep { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--panel); }
+.track-labels { display: flex; font-size: 11px; color: var(--muted); }
+.track-labels span:nth-child(1) { width: 40%; }
+.track-labels span:nth-child(2) { width: 35%; }
+.track-labels span:nth-child(3) { width: 25%; }
+
+/* Karten */
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 18px 16px; min-width: 0; display: grid; gap: 12px; align-content: start; }
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: .01em; }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.grid2.single { grid-template-columns: 1fr; }
+
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; padding: 2px; background: var(--bg); }
+.seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--ink-2); padding: 5px 12px; border-radius: 6px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(14, 20, 32, .12); }
+
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-body); font-size: 11.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .band-label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; fill: var(--ink-2); }
+.chart .band-desc { font-size: 11px; fill: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 400; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .baseline { stroke: var(--axis); stroke-width: 1; }
+.chart .curve-done { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.chart .curve-ahead { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .75; }
+.chart .me { fill: var(--accent); stroke: var(--panel); stroke-width: 2.5; }
+.chart .me-label { font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+.chart .mile { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
+.chart .mile-label { font-size: 11.5px; fill: var(--ink-2); }
+.chart .cross { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .hover-dot { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
+.chart .bar { fill: var(--accent); }
+.chart .bar.current { opacity: .5; }
+.chart .bar.hot { fill: var(--accent-ink); }
+.chart .avg { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+.chart .avg-label { font-size: 11.5px; font-weight: 600; fill: var(--ink-2); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.chart .me-label, .chart .mile-label { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .scen { fill: var(--panel); stroke-width: 2; }
+.chart .scen-0 { stroke: var(--muted); stroke-dasharray: 2 2; }
+.chart .scen-1 { stroke: var(--s-2); }
+.chart .scen-2 { stroke: var(--s-3); }
+.key .k-scen { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 2px solid; background: var(--panel); }
+
+.tip { position: absolute; pointer-events: none; z-index: 2; background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; box-shadow: 0 4px 16px rgba(14, 20, 32, .14); min-width: 150px; max-width: 220px; font-variant-numeric: tabular-nums; }
+.tip strong { display: block; font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+.tip span { display: block; color: var(--ink-2); }
+
+.caption { margin: 0; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key i { display: inline-block; flex: none; }
+.key .k-done { width: 18px; height: 3px; background: var(--accent); border-radius: 2px; }
+.key .k-ahead { width: 18px; height: 0; border-top: 2px dotted var(--accent); }
+.key .k-me { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+.empty { margin: 0; padding: 28px 12px; text-align: center; color: var(--muted); font-size: 13.5px; border: 1px dashed var(--axis); border-radius: 8px; }
+
+/* Dranbleiben */
+.kpis3 { grid-template-columns: repeat(3, 1fr); }
+.goal { display: flex; align-items: center; gap: 14px; }
+.goal svg { flex: none; }
+.ring-track { fill: none; stroke: var(--accent-soft); }
+.ring-fill { fill: none; stroke: var(--accent); stroke-linecap: round; }
+.chip { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--ink); }
+.chip i { width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 10px; line-height: 1; color: #fff; font-weight: 700; }
+.chip[data-s="good"] i { background: var(--st-good); }
+.chip[data-s="warn"] i { background: var(--st-warn); color: #3a2a00; }
+.chip[data-s="crit"] i { background: var(--st-crit); }
+.chip[data-s="none"] i { background: var(--axis); }
+.kpi-sub + .kpi-sub { margin-top: -2px; }
+.track.habit { margin-top: 4px; }
+
+/* Wochenplan */
+.plan-week { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
+.pw { display: grid; gap: 4px; }
+.pw-head { display: flex; justify-content: space-between; font-size: 13px; }
+.pw-head b { font-weight: 600; }
+.pw-head span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pw .track { margin-top: 0; height: 8px; }
+.pw-1 .track-fill { background: var(--s-1); }
+.pw-2 .track-fill { background: var(--s-2); }
+.pw-3 .track-fill { background: var(--s-3); }
+.plan-table td:first-child { color: var(--ink-2); }
+.plan-table td { white-space: nowrap; }
+.plan-table td.wraptext { white-space: normal; }
+.plan-table tr.hl td { font-weight: 600; }
+
+/* Form */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.stat-label { font-size: 12px; color: var(--muted); }
+.stat-value { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.05; }
+.stat-value small { font-size: .6em; font-weight: 500; color: var(--ink-2); margin-left: 2px; }
+.stat .chip { margin-top: 2px; }
+.chart .ln-fit { fill: none; stroke: var(--s-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .ln-fat { fill: none; stroke: var(--s-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .ln-label { font-size: 12px; font-weight: 600; fill: var(--ink-2); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.chart .tick-day { fill: var(--ink-2); }
+.chart .hd-fit { fill: var(--panel); stroke: var(--s-1); stroke-width: 2; }
+.chart .hd-fat { fill: var(--panel); stroke: var(--s-2); stroke-width: 2; }
+.key .k-fit { width: 18px; height: 3px; border-radius: 2px; background: var(--s-1); }
+.key .k-fat { width: 18px; height: 3px; border-radius: 2px; background: var(--s-2); }
+.key .k-tick { width: 3px; height: 9px; border-radius: 1px; background: var(--ink-2); }
+.hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+.hint code { font-size: 11.5px; padding: 1px 6px; }
+
+/* Heatmap & Mix */
+.chart .cell { rx: 3; ry: 3; }
+.chart .cell.c0 { fill: var(--heat-0); }
+.chart .cell.c1 { fill: var(--heat-1); }
+.chart .cell.c2 { fill: var(--heat-2); }
+.chart .cell.hot { stroke: var(--ink); stroke-width: 1.5; }
+.chart .hatch-bg { fill: var(--heat-0); }
+.chart .hatch-ln { stroke: var(--muted); stroke-width: 1.6; }
+.key .k-sick { width: 11px; height: 11px; border-radius: 3px; background: repeating-linear-gradient(45deg, var(--muted) 0 1.6px, var(--heat-0) 1.6px 3.6px); }
+.chart .sick-band { fill: var(--heat-0); }
+.chart .sick-label { font-size: 10.5px; fill: var(--muted); }
+.chart .wbar { fill: var(--accent); }
+.chart .wbar.hot { fill: var(--accent-ink); }
+.chart .seg-1 { fill: var(--s-1); }
+.chart .seg-2 { fill: var(--s-2); }
+.chart .seg-3 { fill: var(--s-3); }
+.chart .seg-o { fill: var(--axis); }
+.chart .seg-a { fill: var(--ink-2); }
+.chart .seg-b { fill: var(--axis); }
+.chart .seg-label { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.chart .val-label { font-size: 11.5px; fill: var(--ink-2); }
+.key .k-c0, .key .k-c1, .key .k-c2 { width: 11px; height: 11px; border-radius: 3px; }
+.key .k-c0 { background: var(--heat-0); } .key .k-c1 { background: var(--heat-1); } .key .k-c2 { background: var(--heat-2); }
+.key .k-s1, .key .k-s2, .key .k-so, .key .k-sa, .key .k-sb { width: 11px; height: 11px; border-radius: 3px; }
+.key .k-s3 { width: 11px; height: 11px; border-radius: 3px; background: var(--s-3); }
+.key .k-s1 { background: var(--s-1); } .key .k-s2 { background: var(--s-2); } .key .k-so { background: var(--axis); }
+.key .k-sa { background: var(--s-3); } .key .k-sb { background: var(--s-7); }
+.sub-head { margin: 4px 0 0; font-size: 13px; font-weight: 600; }
+.facts { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+/* Meilensteine */
+/* Eine Zeile je Meilenstein, eine Spalte je Tempo (wie bisher, Wochenpläne) */
+.miles-box { container-type: inline-size; min-width: 0; }
+.miles td { vertical-align: top; white-space: nowrap; }
+.miles td:first-child { white-space: normal; }
+.miles td.num, .miles th.num { padding-left: 12px; }
+.miles tbody tr:last-child td { border-bottom: 0; }
+.miles .m-name { display: block; font-weight: 600; font-size: 14px; }
+.miles .m-sub { display: block; font-size: 12.5px; color: var(--muted); }
+/* Schmale Karte: Termine unter den Meilenstein, jede Spalte mit eigener Beschriftung */
+@container (max-width: 439px) {
+  .miles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .miles tbody tr { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .miles tbody tr:last-child { border-bottom: 0; }
+  .miles td, .miles td.num { display: block; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .miles td:first-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+  .miles td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+}
+.kcal { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 4px; }
+
+/* Import */
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font-size: 13.5px; color: var(--ink-2); }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-weight: 600; font-size: 13px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
+.cmd { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+code { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--ink); user-select: all; }
+textarea { width: 100%; box-sizing: border-box; min-height: 72px; resize: vertical; font-family: var(--font-mono); font-size: 12px; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+textarea::placeholder { color: var(--muted); font-family: var(--font-body); font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: inherit; font-size: 13.5px; font-weight: 600; border-radius: 8px; padding: 7px 14px; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--ink-2); border-color: var(--border); }
+.btn-ghost:hover { color: var(--ink); border-color: var(--axis); }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.msg { margin: 0; font-size: 13px; color: var(--ink-2); min-height: 1.4em; }
+.msg[data-tone="ok"] { color: var(--ok); }
+.msg[data-tone="bad"] { color: var(--bad); }
+.base { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; }
+.base-title { margin: 0; font-size: 13px; font-weight: 600; }
+.base-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.field { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+.field input { font: inherit; font-size: 14px; width: 96px; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Tabelle */
+.recent { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; min-width: 0; }
+.recent-head { margin: 0; font-size: 13px; font-weight: 600; }
+.recent-head .count { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.table-wrap { overflow: auto; max-height: 300px; }
+thead th { position: sticky; top: 0; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+td.num, th.num { text-align: right; padding-right: 0; }
+td.title { color: var(--ink-2); }
+
+.note { font-size: 12.5px; color: var(--muted); max-width: 72ch; margin: 0; }
+.note p { margin: 0 0 6px; }
+.formula { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+
+button:focus-visible, textarea:focus-visible, input:focus-visible, .file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 920px) {
+  .kpis { grid-template-columns: 1fr 1fr 1fr; }
+  .kpis3 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .kpi-hero { grid-column: 1 / -1; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi-tempo { grid-column: 1 / -1; }
+  .kpis.kpis3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  h1 { font-size: 34px; }
+  .kpi-value { font-size: 34px; }
+  .kpi-hero .kpi-value { font-size: 48px; }
+  .kpi { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Trainingslog aus dem Apple-Kalender</p>
+      <h1>Kickbox-Skillkurve</h1>
+    </div>
+    <div class="top-right">
+      <div class="row">
+        <p class="status" id="status" data-state="wait"><span class="dot"></span><span id="status-text">Lade Daten …</span></p>
+        <button type="button" class="btn btn-primary" id="sync">Kalender aktualisieren</button>
+      </div>
+      <p class="msg" id="sync-msg" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Aktueller Stand">
+    <div class="kpi kpi-hero">
+      <span class="kpi-label">Skill-Stand laut Modell</span>
+      <span class="kpi-value" id="k-skill">—</span>
+      <span class="pill" id="k-phase">—</span>
+      <div>
+        <div class="track" aria-hidden="true"><span class="track-fill" id="k-track"></span><span class="sep" style="left:40%"></span><span class="sep" style="left:75%"></span></div>
+        <div class="track-labels" aria-hidden="true"><span>kognitiv</span><span>assoziativ</span><span>autonom</span></div>
+      </div>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Trainingsstunden</span>
+      <span class="kpi-value" id="k-hours">—</span>
+      <span class="kpi-sub" id="k-count">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label" id="k-next-label">Bis zur nächsten Phase</span>
+      <span class="kpi-value" id="k-next">—</span>
+      <span class="kpi-sub" id="k-next-sub">—</span>
+    </div>
+    <div class="kpi kpi-tempo">
+      <span class="kpi-label">Tempo</span>
+      <span class="kpi-value" id="k-rate">—</span>
+      <span class="kpi-sub" id="k-rate-sub">—</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="curve-title">
+    <div class="card-head">
+      <div>
+        <h2 id="curve-title">Skill über Trainingsstunden</h2>
+        <p class="card-sub" id="curve-sub">Skill in % deiner persönlichen Obergrenze, nach Gesamtstunden</p>
+      </div>
+      <div class="seg" role="group" aria-label="Ausschnitt">
+        <button type="button" id="z-near" aria-pressed="true">Nahbereich</button>
+        <button type="button" id="z-full" aria-pressed="false">Gesamt</button>
+      </div>
+    </div>
+    <div class="chart" id="curve"></div>
+    <p class="caption">
+      <span class="key"><i class="k-done"></i>schon trainiert</span>
+      <span class="key"><i class="k-ahead"></i>liegt vor dir</span>
+      <span class="key"><i class="k-me"></i>dein Stand</span>
+      <span class="key"><i class="k-scen" style="border-color:var(--muted);border-style:dotted"></i>in 1 Jahr wie bisher</span>
+      <span class="key"><i class="k-scen" style="border-color:var(--s-2)"></i><span id="k-scen-1">Plan jetzt</span></span>
+      <span class="key"><i class="k-scen" style="border-color:var(--s-3)"></i><span id="k-scen-2">Perspektive</span></span>
+    </p>
+    <p class="hint" id="curve-hint"></p>
+  </section>
+
+  <section class="kpis kpis3" aria-label="Dranbleiben">
+    <div class="kpi">
+      <span class="kpi-label">Wochenziel</span>
+      <div class="goal">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26" stroke-width="7"/><circle class="ring-fill" id="g-ring" cx="32" cy="32" r="26" stroke-width="7" transform="rotate(-90 32 32)" stroke-dasharray="0 999"/></svg>
+        <div>
+          <span class="kpi-value" id="g-value">—</span>
+          <span class="kpi-sub" id="g-week" style="display:block">diese Woche</span>
+        </div>
+      </div>
+      <span class="kpi-sub" id="g-streak">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Gewohnheit</span>
+      <span class="kpi-value" id="h-value">—</span>
+      <span class="chip" id="h-chip" data-s="none"><i aria-hidden="true"></i><span>—</span></span>
+      <div class="track habit" aria-hidden="true"><span class="track-fill" id="h-track"></span></div>
+      <span class="kpi-sub" id="h-sub">—</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Seit dem letzten Training</span>
+      <span class="kpi-value" id="p-value">—</span>
+      <span class="chip" id="p-chip" data-s="none"><i aria-hidden="true"></i><span>—</span></span>
+      <span class="kpi-sub" id="p-sub">—</span>
+      <span class="kpi-sub" id="p-sub2"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="plan-title">
+    <div>
+      <h2 id="plan-title">Wochenplan</h2>
+      <p class="card-sub" id="plan-sub">Was dein Plan für die Skill-Kurve bedeutet</p>
+    </div>
+    <div class="plan-week" id="plan-week"></div>
+    <div class="table-wrap">
+      <table class="plan-table">
+        <thead><tr><th></th><th class="num">Wie bisher</th><th class="num" id="pt-1">Plan jetzt</th><th class="num" id="pt-2">Perspektive</th></tr></thead>
+        <tbody id="plan-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="form-title">
+    <div>
+      <h2 id="form-title">Form: Fitness und Ermüdung</h2>
+      <p class="card-sub">Jedes Training baut Fitness langsam auf und Ermüdung schnell. Form = Fitness − Ermüdung.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Form heute</span><span class="stat-value" id="f-form">—</span><span class="chip" id="f-form-chip" data-s="none"><i aria-hidden="true"></i><span>—</span></span></div>
+      <div class="stat"><span class="stat-label">Belastung 7 zu 28 Tage</span><span class="stat-value" id="f-acwr">—</span><span class="chip" id="f-acwr-chip" data-s="none"><i aria-hidden="true"></i><span>—</span></span></div>
+      <div class="stat"><span class="stat-label">Last letzte 7 Tage</span><span class="stat-value" id="f-week">—</span><span class="kpi-sub" id="f-week-sub">—</span></div>
+      <div class="stat"><span class="stat-label">Monotonie 7 Tage</span><span class="stat-value" id="f-mono">—</span><span class="kpi-sub" id="f-mono-sub">—</span></div>
+    </div>
+    <div class="chart" id="form"></div>
+    <p class="caption">
+      <span class="key"><i class="k-fit"></i>Fitness (42 Tage)</span>
+      <span class="key"><i class="k-fat"></i>Ermüdung (7 Tage)</span>
+      <span class="key"><i class="k-tick"></i>Trainingstag</span>
+    </p>
+    <p class="hint" id="f-hint"></p>
+  </section>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="heat-title">
+      <div>
+        <h2 id="heat-title">Trainingskalender</h2>
+        <p class="card-sub">Jedes Kästchen ist ein Tag, Spalten sind Wochen</p>
+      </div>
+      <div class="chart" id="heat"></div>
+      <p class="caption">
+        <span class="key"><i class="k-c0"></i>kein Training</span>
+        <span class="key"><i class="k-c1"></i>1 Einheit</span>
+        <span class="key"><i class="k-c2"></i>2 und mehr</span>
+        <span class="key"><i class="k-sick"></i>krank</span>
+      </p>
+      <p class="sub-head">Nach Wochentag</p>
+      <div class="chart" id="wday"></div>
+      <p class="facts" id="wday-facts"></p>
+    </section>
+
+    <section class="card" aria-labelledby="mix-title">
+      <div>
+        <h2 id="mix-title">Kurs-Mix</h2>
+        <p class="card-sub">Mehr All Levels heißt: du trainierst öfter mit Fortgeschrittenen</p>
+      </div>
+      <div class="chart" id="mix"></div>
+      <p class="caption">
+        <span class="key"><i class="k-s1"></i>Basics</span>
+        <span class="key"><i class="k-s2"></i>All Levels</span>
+        <span class="key" id="mix-spar-key" hidden><i class="k-s3"></i>Sparring</span>
+        <span class="key" id="mix-other-key" hidden><i class="k-so"></i>Sonstige</span>
+      </p>
+      <p class="facts" id="mix-facts"></p>
+      <p class="sub-head">Stil</p>
+      <div class="chart" id="style"></div>
+      <p class="facts" id="spar-facts"></p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="weeks-title">
+      <div>
+        <h2 id="weeks-title">Einheiten pro Woche</h2>
+        <p class="card-sub" id="weeks-sub">Seit Beginn der Kalender-Einträge</p>
+      </div>
+      <div class="chart" id="weeks"></div>
+      <div class="recent" hidden>
+        <p class="recent-head">Einträge aus dem Kalender <span class="count" id="list-count"></span></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Datum</th><th>Beginn</th><th>Titel</th><th class="num">Dauer</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="miles-title">
+      <div>
+        <h2 id="miles-title">Nächste Meilensteine</h2>
+        <p class="card-sub">Geschätzter Termin beim bisherigen Tempo und mit deinen Wochenplänen</p>
+      </div>
+      <div class="miles-box"><table class="miles" id="miles"></table></div>
+      <p class="hint" id="miles-hint"></p>
+      <div class="kcal">
+        <p class="sub-head" style="margin:0">Verbrannte Energie</p>
+        <span class="stat-value" id="kcal-total">—</span>
+        <span class="kpi-sub" id="kcal-sub">—</span>
+      </div>
+    </section>
+  </div>
+
+  <footer class="note">
+    <p class="formula">Skill(h) = 100 · (1 − (1 + h/50)<sup>−0,4</sup>)</p>
+    <p>Illustratives Modell nach dem Law of Practice (Newell &amp; Rosenbloom 1981), nicht speziell für Kickboxen gemessen. Phasen nach Fitts &amp; Posner: kognitiv bis 40 %, assoziativ bis 75 %, danach autonom. Tempo ist der Schnitt der letzten 8 Wochen; Jahresangaben rechnen mit 48 Trainingswochen pro Jahr. Trainingsmenge ist wichtig, erklärt aber nur rund 18 % der Leistungsunterschiede im Sport (Macnamara et al. 2016). Technikqualität, Sparring und Trainer zählen mit.</p>
+    <p><strong>Form:</strong> Fitness-Fatigue-Modell nach Banister, als gleitende Mittel über 42 und 7 Tage. Last = Minuten × RPE (Session-RPE nach Foster, für Boxen und Muay Thai validiert). <strong>Belastung 7 zu 28 Tage:</strong> Acute:Chronic Workload Ratio, Richtwert 0,8–1,3. Als Verletzungsvorhersage umstritten, als Hinweis auf Belastungssprünge brauchbar. <strong>Monotonie:</strong> Tagesmittel ÷ Standardabweichung der letzten 7 Tage (Foster 1998), über 2 gilt als zu gleichförmig.</p>
+    <p><strong>Gewohnheit:</strong> Bis Sport automatisch läuft, dauerte es bei Lally et al. (2010) im Mittel etwa 91 Tage. Einzelne Ausfälle schaden kaum, eine ganze Woche Pause schon. Der Start ist aus dem Startwert und deinem Tempo geschätzt. <strong>Pause:</strong> Unter 7 Tagen bleibt alles im Rhythmus, ab etwa 2 Wochen sinkt die Ausdauer spürbar, Technik hält deutlich länger (grobe Richtwerte). <strong>Energie:</strong> 5,3–10,3 MET für Kampfsport laut Compendium of Physical Activities 2024, je nach Tempo.</p>
+  </footer>
+</div>
+
+<script src="kickbox-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Modell ----------
+  var K = 50, ALPHA = 0.4, P1 = 40, P2 = 75, WEEKS_PER_YEAR = 48, DEFAULT_DUR = 1.25;
+  function skill(h) { return 100 * (1 - Math.pow(1 + Math.max(0, h) / K, -ALPHA)); }
+  function hoursFor(s) { return K * (Math.pow(1 - s / 100, -1 / ALPHA) - 1); }
+  var H1 = hoursFor(P1), H2 = hoursFor(P2);
+  var PHASES = [
+    { name: "Kognitive Phase", short: "kognitiv", desc: "Technik bewusst denken" },
+    { name: "Assoziative Phase", short: "assoziativ", desc: "Abläufe festigen sich" },
+    { name: "Autonome Phase", short: "autonom", desc: "läuft automatisch" }
+  ];
+
+  // ---------- Formate ----------
+  var nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var nf0 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
+  var dfLong = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "short", year: "numeric" });
+  var dfDM = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit" });
+  var dfNum = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  var dfRow = new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
+  var dfStamp = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+  // ---------- Datum ----------
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function parseDay(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function dayKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function mondayOf(d) { var x = startOfDay(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var wd = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - wd);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+  }
+  function daysBetween(a, b) { return Math.round((startOfDay(b) - startOfDay(a)) / 86400000); }
+
+  // ---------- Zustand ----------
+  var S = { sessions: [], absences: [], baseSessions: 0, baseHours: 0, since: null, exportedAt: null, importedAt: null };
+  var persist = null;        // function(obj) -> Promise
+  var storeMode = "pending"; // "db" | "local" | "pending"
+  var loadState = "wait";    // "wait" | "ok" | "slow" | "bad"
+  var pending = null;
+  var zoom = "near";
+  var today = new Date();
+  try { zoom = localStorage.getItem("kbz") === "full" ? "full" : "near"; } catch (e) {}
+
+  function sanitize(raw) {
+    var out = { sessions: [], baseSessions: 0, baseHours: 0, since: null, exportedAt: null, importedAt: null };
+    if (!raw || typeof raw !== "object") return out;
+    if (Array.isArray(raw.sessions)) out.sessions = cleanSessions(raw.sessions);
+    var bn = Number(raw.baseSessions), bh = Number(raw.baseHours);
+    out.baseSessions = isFinite(bn) && bn >= 0 ? Math.round(bn) : 0;
+    out.baseHours = isFinite(bh) && bh >= 0 ? bh : 0;
+    if (typeof raw.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.since)) out.since = raw.since;
+    if (typeof raw.exportedAt === "string") out.exportedAt = raw.exportedAt;
+    if (typeof raw.importedAt === "string") out.importedAt = raw.importedAt;
+    out.absences = cleanAbsences(raw.absences);
+    return out;
+  }
+  function cleanAbsences(list) {
+    if (!Array.isArray(list)) return [];
+    var re = /^\d{4}-\d{2}-\d{2}$/;
+    return list.filter(function (a) { return a && re.test(a.from) && re.test(a.to) && a.to >= a.from; })
+      .slice(0, 200).map(function (a) { return { from: a.from, to: a.to, why: typeof a.why === "string" ? a.why.slice(0, 40) : "krank" }; });
+  }
+  // Kranktage als Nachschlagetabelle: dayKey -> Grund
+  function sickMap(st) {
+    if (st._sick && st._sickSrc === st.absences) return st._sick;
+    var m = {};
+    (st.absences || []).forEach(function (a) {
+      for (var d = parseDay(a.from), end = parseDay(a.to), i = 0; d <= end && i < 400; d = addDays(d, 1), i++) m[dayKey(d)] = a.why || "krank";
+    });
+    st._sick = m; st._sickSrc = st.absences;
+    return m;
+  }
+  function sickBetween(st, a, b) { // Tage strikt zwischen a und b (Date), die krank waren
+    var m = sickMap(st), n = 0;
+    for (var d = addDays(a, 1); d < b; d = addDays(d, 1)) if (m[dayKey(d)]) n++;
+    return n;
+  }
+  function cleanSessions(list) {
+    var res = [], seen = {};
+    for (var i = 0; i < list.length && res.length < 3000; i++) {
+      var s = list[i];
+      if (!s || typeof s !== "object") continue;
+      if (typeof s.d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s.d)) continue;
+      var t = typeof s.t === "string" && /^\d{2}:\d{2}$/.test(s.t) ? s.t : "00:00";
+      var m = Number(s.m);
+      if (!isFinite(m) || m <= 0 || m > 600) m = 75;
+      var title = typeof s.title === "string" ? s.title.slice(0, 80) : "";
+      var key = s.d + " " + t + " " + title.toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = 1;
+      var row = { d: s.d, t: t, m: Math.round(m), title: title };
+      var r = Number(s.r);
+      if (s.r != null && isFinite(r) && r >= 0 && r <= 10) row.r = r;
+      if (s.sp === true) row.sp = true;
+      res.push(row);
+    }
+    res.sort(function (a, b) { return (a.d + a.t) < (b.d + b.t) ? -1 : (a.d + a.t) > (b.d + b.t) ? 1 : 0; });
+    return res;
+  }
+
+  // ---------- Kennzahlen ----------
+  function derive(st, today) {
+    var calCount = st.sessions.length;
+    var calMin = st.sessions.reduce(function (a, s) { return a + s.m; }, 0);
+    var calEff = st.sessions.reduce(function (a, s) { return a + effMin(s); }, 0);
+    var calHours = calMin / 60;
+    var hours = st.baseHours + calHours;
+    var count = st.baseSessions + calCount;
+    // Vor dem Kalender: gleicher Kurs-Mix wie im Kalender angenommen
+    var ratio = calMin > 0 ? calEff / calMin : 1;
+    var eh = st.baseHours * ratio + calEff / 60;
+    var avgDur = calCount ? calHours / calCount : (st.baseSessions ? st.baseHours / st.baseSessions : DEFAULT_DUR);
+    if (!(avgDur > 0)) avgDur = DEFAULT_DUR;
+    var avgEff = avgDur * ratio;
+    var sk = skill(eh);
+    var phase = sk < P1 ? 0 : sk < P2 ? 1 : 2;
+    var lo = [0, P1, P2][phase], hi = [P1, P2, 100][phase];
+    var late = sk >= (lo + hi) / 2;
+    var nextH = phase === 0 ? H1 : phase === 1 ? H2 : null;
+    var toNextH = nextH == null ? 0 : Math.max(0, nextH - eh);
+    var toNextN = Math.ceil(toNextH / avgEff);
+    var rate = null, windowDays = 0, windowCount = 0;
+    if (calCount && st.since) {
+      var t0 = startOfDay(today);
+      var ws = addDays(t0, -55);
+      var sinceD = parseDay(st.since);
+      if (ws < sinceD) ws = sinceD;
+      windowDays = daysBetween(ws, t0) + 1;
+      var wk = dayKey(ws);
+      windowCount = st.sessions.filter(function (s) { return s.d >= wk; }).length;
+      // Kranktage zählen nicht zum Zeitraum, sonst drückt Krankheit das Tempo
+      var sm = sickMap(st), sickN = 0;
+      for (var q = ws; q <= t0; q = addDays(q, 1)) if (sm[dayKey(q)]) sickN++;
+      var avail = windowDays - sickN;
+      if (avail >= 7) rate = windowCount / (avail / 7);
+    }
+    var hPerWeek = rate ? rate * avgDur : null;
+    var ehPerWeek = rate ? rate * avgEff : null;
+    // Gleiche Rechnung wie in den Szenarien (Wochenplan, Meilensteine), damit überall derselbe Termin steht
+    var etaNext = ehPerWeek && nextH != null && toNextH > 0 ? addDays(today, Math.round(toNextH / ehPerWeek * 7)) : null;
+    var yearsTo75 = ehPerWeek && eh < H2 ? (H2 - eh) / (ehPerWeek * WEEKS_PER_YEAR) : null;
+    return { calCount: calCount, calHours: calHours, hours: hours, eh: eh, ratio: ratio, count: count, avgDur: avgDur, avgEff: avgEff, sk: sk,
+      phase: phase, late: late, nextH: nextH, toNextH: toNextH, toNextN: toNextN, rate: rate,
+      windowDays: windowDays, windowCount: windowCount, hPerWeek: hPerWeek, ehPerWeek: ehPerWeek, etaNext: etaNext, yearsTo75: yearsTo75 };
+  }
+
+  function weekBuckets(st, today) {
+    if (!st.since || !st.sessions.length) return [];
+    var start = mondayOf(parseDay(st.since)), end = mondayOf(today);
+    var out = [], idx = {};
+    for (var w = start; w <= end; w = addDays(w, 7)) {
+      idx[dayKey(w)] = out.length;
+      var sm = sickMap(st), sick = 0, sickWd = 0;
+      for (var q = 0; q < 7; q++) if (sm[dayKey(addDays(w, q))]) { sick++; if (q < 5) sickWd++; }
+      out.push({ mon: w, kw: isoWeek(w), n: 0, min: 0, current: false, sick: sick, sickWd: sickWd });
+    }
+    if (out.length) out[out.length - 1].current = true;
+    st.sessions.forEach(function (s) {
+      var i = idx[dayKey(mondayOf(parseDay(s.d)))];
+      if (i != null) { out[i].n++; out[i].min += s.m; }
+    });
+    return out;
+  }
+
+  // ---------- DOM-Helfer ----------
+  function $(id) { return document.getElementById(id); }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function setText(id, t) { var n = $(id); if (n) n.textContent = t; }
+  function setValue(id, t, unit) {
+    var n = $(id); n.textContent = t;
+    if (unit) { var s = document.createElement("small"); s.textContent = unit; n.appendChild(s); }
+  }
+  function tipLines(tip, head, lines) {
+    tip.textContent = "";
+    var b = document.createElement("strong"); b.textContent = head; tip.appendChild(b);
+    lines.forEach(function (l) { var s = document.createElement("span"); s.textContent = l; tip.appendChild(s); });
+  }
+  function placeTip(tip, box, x, y) {
+    tip.hidden = false;
+    var bw = box.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = x + 14; if (left + tw > bw) left = x - tw - 14; if (left < 0) left = Math.max(0, Math.min(bw - tw, x - tw / 2));
+    var top = y - th - 12; if (top < 0) top = y + 14;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function fmtSpan(weeks) {
+    if (weeks < 9) return "≈ " + nf0.format(Math.max(1, Math.round(weeks))) + " Wochen";
+    if (weeks < 72) return "≈ " + nf0.format(Math.round(weeks / 4.35)) + " Monate";
+    return "≈ " + nf1.format(weeks / WEEKS_PER_YEAR) + " Jahre";
+  }
+
+  // ---------- Kacheln ----------
+  function renderKpis(d) {
+    setValue("k-skill", nf1.format(d.sk), " %");
+    var ph = PHASES[d.phase];
+    setText("k-phase", ph.name + (d.phase < 2 ? (d.late ? " · spät" : " · früh") : ""));
+    $("k-track").style.width = Math.min(100, d.sk) + "%";
+
+    setValue("k-hours", nf1.format(d.hours), " h");
+    setText("k-count", nf0.format(d.count) + " Einheiten" + (d.calCount ? " · davon " + nf0.format(d.calCount) + " aus dem Kalender" : "") +
+      (CFG.spar.weight !== 1 ? " · gewichtet " + nf1.format(d.eh) + " h" : ""));
+
+    if (d.nextH != null) {
+      setText("k-next-label", "Bis zur " + PHASES[d.phase + 1].short + "en Phase");
+      setValue("k-next", nf0.format(Math.max(1, Math.round(d.toNextH))), " h");
+      setText("k-next-sub", "≈ " + nf0.format(d.toNextN) + " Einheiten im bisherigen Mix · ab " + nf0.format(Math.round(d.nextH)) + " h" + (CFG.spar.weight !== 1 ? " gewichtet" : " gesamt"));
+    } else {
+      setText("k-next-label", "Phase");
+      setValue("k-next", "autonom");
+      setText("k-next-sub", "Oberste Phase erreicht");
+    }
+
+    if (d.rate != null) {
+      setValue("k-rate", nf1.format(d.rate), " / Woche");
+      var parts = [];
+      if (d.etaNext) parts.push(PHASES[d.phase + 1].short + " ≈ " + dfLong.format(d.etaNext));
+      if (d.yearsTo75 != null && d.phase < 2) parts.push("autonom in ≈ " + nf1.format(d.yearsTo75) + " Jahren");
+      if (!parts.length && d.rate === 0) parts.push("keine Einheit in den letzten " + nf0.format(d.windowDays) + " Tagen");
+      setText("k-rate-sub", parts.join(" · "));
+    } else {
+      setValue("k-rate", "—");
+      setText("k-rate-sub", d.calCount ? "Braucht mindestens eine Woche Kalenderdaten" : "Erscheint nach dem ersten Import");
+    }
+  }
+  function durLabel(h) {
+    var min = Math.round(h * 60), hh = Math.floor(min / 60), mm = min % 60;
+    return hh + " h" + (mm ? " " + mm : "");
+  }
+
+  // ---------- Skill-Kurve ----------
+  function drawCurve(d) {
+    var scen = scenarios(d);
+    var box = $("curve");
+    box.textContent = "";
+    var W = Math.max(280, box.clientWidth || 600);
+    var narrow = W < 560;
+    var H = narrow ? 270 : 340;
+    var m = { l: 44, r: 14, t: 12, b: 30 };
+    var xmax, step;
+    if (zoom === "near") {
+      xmax = Math.max(300, d.eh * 1.4, scen.reduce(function (a, c) { return Math.max(a, c.ehYear); }, 0) * 1.1);
+      step = xmax <= 300 ? (narrow ? 100 : 50) : xmax <= 600 ? (narrow ? 200 : 100) : (narrow ? 400 : 200);
+    } else {
+      xmax = Math.max(2000, d.eh * 1.2);
+      step = narrow ? 500 : 250;
+    }
+    xmax = Math.ceil(xmax / step) * step;
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    function sx(h) { return m.l + h / xmax * pw; }
+    function sy(s) { return m.t + (1 - s / 100) * ph; }
+
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img",
+      "aria-label": "Skill-Kurve: " + nf1.format(d.sk) + " Prozent bei " + nf1.format(d.eh) + " gewichteten Trainingsstunden" }, box);
+
+    // Phasen-Bänder (Beschriftung kommt zuletzt, damit sie Kurve und Marken ausweichen kann)
+    var BANDS = [[0, P1, "--band-1"], [P1, P2, "--band-2"], [P2, 100, "--band-3"]];
+    BANDS.forEach(function (b) {
+      el("rect", { x: m.l, y: sy(b[1]), width: pw, height: sy(b[0]) - sy(b[1]), fill: "var(" + b[2] + ")" }, svg);
+    });
+
+    // Raster und Achsen
+    [0, 20, 40, 60, 75, 100].forEach(function (v) {
+      if (v > 0) el("line", { x1: m.l, x2: m.l + pw, y1: sy(v), y2: sy(v), class: "grid" }, svg);
+      el("text", { x: m.l - 8, y: sy(v) + 4, "text-anchor": "end" }, svg, v + " %");
+    });
+    el("line", { x1: m.l, x2: m.l + pw, y1: sy(0), y2: sy(0), class: "baseline" }, svg);
+    for (var v = 0; v <= xmax + 0.001; v += step) {
+      var last = v + step > xmax + 0.001;
+      el("text", { x: sx(v), y: H - m.b + 18, "text-anchor": v === 0 ? "start" : last ? "end" : "middle" }, svg,
+        nf0.format(v) + (last ? " h" : ""));
+    }
+
+    // Kurve
+    var hNow = Math.min(d.eh, xmax);
+    function path(h0, h1) {
+      var n = Math.max(2, Math.round((h1 - h0) / xmax * 260)), p = "";
+      for (var i = 0; i <= n; i++) {
+        var h = h0 + (h1 - h0) * i / n;
+        p += (i ? "L" : "M") + sx(h).toFixed(1) + "," + sy(skill(h)).toFixed(1);
+      }
+      return p;
+    }
+    if (hNow < xmax) el("path", { d: path(hNow, xmax), class: "curve-ahead" }, svg);
+    if (hNow > 0) el("path", { d: path(0, hNow), class: "curve-done" }, svg);
+
+    // Kollisionsprüfung für Beschriftungen
+    var boxes = [];
+    function textBox(t, fallbackW) {
+      var b = null;
+      try { b = t.getBBox(); } catch (e) {}
+      if (!b || !b.width) {
+        var x = Number(t.getAttribute("x")), y = Number(t.getAttribute("y")), a = t.getAttribute("text-anchor");
+        var w = fallbackW || 100;
+        var x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x;
+        return { x0: x0, x1: x0 + w, y0: y - 11, y1: y + 3 };
+      }
+      return { x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height };
+    }
+    function hitsCurve(r) {
+      for (var x = Math.max(m.l, r.x0); x <= Math.min(m.l + pw, r.x1); x += 2) {
+        var y = sy(skill((x - m.l) / pw * xmax));
+        if (y >= r.y0 - 4 && y <= r.y1 + 4) return true;
+      }
+      return false;
+    }
+    function hitsBox(r) {
+      return boxes.some(function (b) { return r.x0 < b.x1 + 6 && r.x1 > b.x0 - 6 && r.y0 < b.y1 + 3 && r.y1 > b.y0 - 3; });
+    }
+    function inside(r) { return r.x0 >= m.l + 2 && r.x1 <= m.l + pw - 2 && r.y0 >= m.t && r.y1 <= m.t + ph; }
+    function placeText(t, spots, w) {
+      for (var i = 0; i < spots.length; i++) {
+        t.setAttribute("x", spots[i][0]); t.setAttribute("y", spots[i][1]); t.setAttribute("text-anchor", spots[i][2]);
+        var r = textBox(t, w);
+        if (inside(r) && !hitsCurve(r) && !hitsBox(r)) { boxes.push(r); return true; }
+      }
+      return false;
+    }
+
+    // Dein Stand
+    if (d.ready && d.eh <= xmax) {
+      var mx = sx(d.eh), my = sy(d.sk);
+      var meText = "Du · " + nf0.format(Math.round(d.eh)) + " h · " + nf1.format(d.sk) + " %";
+      var lt = el("text", { class: "me-label" }, svg, meText);
+      if (!placeText(lt, [[mx - 12, my - 12, "end"], [mx + 12, my + 20, "start"], [mx + 12, my - 12, "start"], [mx - 12, my + 20, "end"]], meText.length * 7)) {
+        lt.setAttribute("x", mx + 12); lt.setAttribute("y", my + 20); lt.setAttribute("text-anchor", "start");
+      }
+      boxes.push({ x0: mx - 8, x1: mx + 8, y0: my - 8, y1: my + 8 });
+    }
+
+    // In einem Jahr, je Szenario
+    if (d.ready) scen.forEach(function (c, ci) {
+      if (c.ehYear > xmax || !(c.ehYear > d.eh + 1)) return;
+      var x = sx(c.ehYear), y = sy(skill(c.ehYear));
+      el("circle", { cx: x, cy: y, r: 5, class: "scen scen-" + ci }, svg);
+      boxes.push({ x0: x - 7, x1: x + 7, y0: y - 7, y1: y + 7 });
+      var txt = c.short + " in 1 Jahr · " + nf0.format(skill(c.ehYear)) + " %";
+      var t = el("text", { class: "mile-label" }, svg, txt);
+      if (!placeText(t, [[x - 9, y - 10, "end"], [x + 9, y + 18, "start"], [x - 9, y + 18, "end"], [x + 9, y - 10, "start"], [x - 9, y - 24, "end"], [x + 9, y + 32, "start"]], txt.length * 6)) t.remove();
+    });
+
+    // Meilensteine
+    [[H1, P1, "assoziativ ab ≈ " + nf0.format(Math.round(H1)) + " h"], [H2, P2, "autonom ab ≈ " + nf0.format(Math.round(H2 / 10) * 10) + " h"]].forEach(function (ms) {
+      if (ms[0] > xmax) return;
+      var x = sx(ms[0]), y = sy(ms[1]);
+      el("circle", { cx: x, cy: y, r: 4.5, class: "mile" }, svg);
+      boxes.push({ x0: x - 6, x1: x + 6, y0: y - 6, y1: y + 6 });
+      var t = el("text", { class: "mile-label" }, svg, ms[2]);
+      if (!placeText(t, [[x + 9, y + 16, "start"], [x - 9, y - 10, "end"], [x + 9, y + 30, "start"], [x - 9, y - 24, "end"]], ms[2].length * 6)) {
+        t.remove();
+      }
+    });
+
+    // Phasen-Beschriftung: erste freie Ecke im Band, sonst ohne Zusatztext
+    BANDS.forEach(function (b, i) {
+      var top = sy(b[1]) + 17, bottom = sy(b[0]) - 8, L = m.l + 10, R = m.l + pw - 10;
+      var spots = [[L, top, "start"], [R, top, "end"], [R, bottom, "end"], [L, bottom, "start"]];
+      var t = el("text", { class: "band-label" }, svg, PHASES[i].short);
+      if (!narrow) {
+        var ts = el("tspan", { class: "band-desc", dx: 8 }, t, PHASES[i].desc);
+        if (placeText(t, spots, 220)) return;
+        ts.remove();
+      }
+      if (!placeText(t, spots, 80)) { t.setAttribute("x", L); t.setAttribute("y", top); t.setAttribute("text-anchor", "start"); }
+    });
+
+    // Punkt "Du" zuletzt, damit er über allem liegt
+    if (d.ready && d.eh <= xmax) el("circle", { cx: sx(d.eh), cy: sy(d.sk), r: 6.5, class: "me" }, svg);
+
+    // Hover
+    var cross = el("line", { y1: m.t, y2: m.t + ph, class: "cross", visibility: "hidden" }, svg);
+    var hd = el("circle", { r: 4.5, class: "hover-dot", visibility: "hidden" }, svg);
+    var hit = el("rect", { x: m.l, y: m.t, width: pw, height: ph, class: "hit" }, svg);
+    var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip);
+    function move(ev) {
+      var r = svg.getBoundingClientRect();
+      var scale = W / r.width;
+      var px = (ev.clientX - r.left) * scale;
+      var h = Math.max(0, Math.min(xmax, (px - m.l) / pw * xmax));
+      var s = skill(h), x = sx(h), y = sy(s);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      hd.setAttribute("cx", x); hd.setAttribute("cy", y); hd.setAttribute("visibility", "visible");
+      var ph2 = s < P1 ? 0 : s < P2 ? 1 : 2;
+      var lines = ["≈ " + nf0.format(Math.round(h / d.avgEff)) + " Einheiten im bisherigen Mix", PHASES[ph2].name];
+      if (h > d.eh + 0.5) {
+        lines.push("noch " + nf0.format(Math.round(h - d.eh)) + " h");
+        scen.forEach(function (c) { if (c.ehWeek > 0) lines.push(c.name + ": " + fmtSpan((h - d.eh) / c.ehWeek)); });
+      } else if (h < d.eh - 0.5) {
+        lines.push("schon hinter dir");
+      }
+      tipLines(tip, nf0.format(Math.round(h)) + " h → " + nf1.format(s) + " %", lines);
+      placeTip(tip, box, x / scale, y / scale);
+    }
+    function leave() { cross.setAttribute("visibility", "hidden"); hd.setAttribute("visibility", "hidden"); tip.hidden = true; }
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerdown", move);
+    hit.addEventListener("pointerleave", leave);
+  }
+
+  // ---------- Wochen ----------
+  function drawWeeks(d, wk) {
+    var box = $("weeks");
+    box.textContent = "";
+    if (!wk.length) {
+      var p = document.createElement("p"); p.className = "empty";
+      p.textContent = "Erscheint nach dem ersten Import aus dem Kalender.";
+      box.appendChild(p);
+      setText("weeks-sub", "Seit Beginn der Kalender-Einträge");
+      document.querySelector(".recent").hidden = true;
+      return;
+    }
+    document.querySelector(".recent").hidden = false;
+    setText("weeks-sub", "Seit " + dfLong.format(parseDay(S.since)) + " · die laufende Woche ist heller");
+    var W = Math.max(260, box.clientWidth || 500), H = 200;
+    var m = { l: 26, r: 10, t: 14, b: 26 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var maxN = wk.reduce(function (a, w) { return Math.max(a, w.n); }, 0);
+    var ymax = Math.max(5, maxN);
+    var ystep = ymax <= 6 ? 1 : 2;
+    function sy(v) { return m.t + (1 - v / ymax) * ph; }
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img",
+      "aria-label": "Einheiten pro Woche, " + wk.length + " Wochen" }, box);
+    for (var v = 0; v <= ymax; v += ystep) {
+      if (v > 0) el("line", { x1: m.l, x2: m.l + pw, y1: sy(v), y2: sy(v), class: "grid" }, svg);
+      el("text", { x: m.l - 8, y: sy(v) + 4, "text-anchor": "end" }, svg, String(v));
+    }
+    el("line", { x1: m.l, x2: m.l + pw, y1: sy(0), y2: sy(0), class: "baseline" }, svg);
+    var band = pw / wk.length, bw = Math.max(2, Math.min(36, band - 2));
+    var every = Math.max(1, Math.ceil(wk.length / Math.max(1, Math.floor(pw / 46))));
+    var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+    var bars = [];
+    wk.forEach(function (w, i) {
+      var cx = m.l + band * i + band / 2, x = cx - bw / 2;
+      if (w.sickWd >= 3) {
+        el("rect", { x: x, y: m.t, width: bw, height: ph, rx: 4, class: "sick-band" }, svg);
+        el("text", { x: cx, y: m.t + 12, "text-anchor": "middle", class: "sick-label" }, svg, "krank");
+      }
+      if (w.n > 0) {
+        var y = sy(w.n), h = sy(0) - y, r = Math.min(4, bw / 2, h);
+        var dpath = "M" + x + "," + sy(0) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y +
+          "H" + (x + bw - r) + "Q" + (x + bw) + "," + y + " " + (x + bw) + "," + (y + r) + "V" + sy(0) + "Z";
+        bars[i] = el("path", { d: dpath, class: "bar" + (w.current ? " current" : "") }, svg);
+      }
+      if (i % every === 0 || (i === wk.length - 1 && (wk.length - 1) % every > every * 0.7)) {
+        el("text", { x: cx, y: H - m.b + 17, "text-anchor": "middle" }, svg, "KW " + w.kw);
+      }
+    });
+    if (d.rate != null && d.rate > 0) {
+      var ay = sy(d.rate);
+      el("line", { x1: m.l, x2: m.l + pw, y1: ay, y2: ay, class: "avg" }, svg);
+      el("text", { x: m.l + pw, y: ay - 6, "text-anchor": "end", class: "avg-label" }, svg, "Ø " + nf1.format(d.rate));
+    }
+    wk.forEach(function (w, i) {
+      var hit = el("rect", { x: m.l + band * i, y: m.t, width: band, height: ph, class: "hit" }, svg);
+      function show() {
+        bars.forEach(function (b, j) { if (b) b.classList.toggle("hot", j === i); });
+        var end = addDays(w.mon, 6);
+        tipLines(tip, "KW " + w.kw + " · " + dfDM.format(w.mon) + "–" + dfDM.format(end), [
+          nf0.format(w.n) + (w.n === 1 ? " Einheit" : " Einheiten") + " · " + nf1.format(w.min / 60) + " h",
+          w.sick ? "krank: " + w.sick + (w.sick === 1 ? " Tag" : " Tage") : "",
+          w.current ? "laufende Woche" : ""
+        ].filter(Boolean));
+        var r = svg.getBoundingClientRect(), scale = W / r.width;
+        placeTip(tip, box, (m.l + band * i + band / 2) / scale, sy(Math.max(w.n, 0.5)) / scale);
+      }
+      hit.addEventListener("pointerenter", show);
+      hit.addEventListener("pointerdown", show);
+      hit.addEventListener("pointerleave", function () { tip.hidden = true; bars.forEach(function (b) { if (b) b.classList.remove("hot"); }); });
+    });
+    box.appendChild(tip);
+  }
+
+  // ---------- Zusatz-Kennzahlen ----------
+  var CFG = {
+    goal: 4, kg: 75,
+    plans: [{ name: "Plan jetzt", basics: 3, all: 1, sparring: 0 }, { name: "Perspektive", basics: 1, all: 2, sparring: 1 }],
+    spar: { all: 15, basics: 5, weight: 2 }
+  };
+  var RPE_DEFAULT = 6, TAU_FIT = 42, TAU_FAT = 7, HABIT_DAYS = 91;
+  var WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  var WD_LONG = ["montags", "dienstags", "mittwochs", "donnerstags", "freitags", "samstags", "sonntags"];
+  var dfMonth = new Intl.DateTimeFormat("de-DE", { month: "short" });
+  var dfMonthYear = new Intl.DateTimeFormat("de-DE", { month: "short", year: "numeric" });
+
+  function classify(s) {
+    var t = (s.title || "").toLowerCase();
+    var style = /kickbox/.test(t) ? "Kickboxen" : "Boxen";
+    var level = s.sp || /sparring/.test(t) ? "Sparring" : /all\s*levels?/.test(t) ? "All Levels" : /basic/.test(t) ? "Basics" : "Sonstige";
+    // Eigene Regel: Boxen am Montag zählt als Basics, egal was im Titel steht
+    if (style === "Boxen" && level !== "Sparring" && parseDay(s.d).getDay() === 1) level = "Basics";
+    return { style: style, level: level };
+  }
+  // Sparring-Minuten je Kurs: All Levels 15, Basics 5 (Touch), Sparring-Kurs komplett
+  function sparMin(s) {
+    var lv = classify(s).level;
+    return lv === "Sparring" ? s.m : lv === "All Levels" ? Math.min(s.m, CFG.spar.all) : lv === "Basics" ? Math.min(s.m, CFG.spar.basics) : 0;
+  }
+  // Für die Skill-Kurve zählt eine Sparring-Minute CFG.spar.weight-fach
+  function effMin(s) { return s.m + (CFG.spar.weight - 1) * sparMin(s); }
+  function planLabel(pl) {
+    var p = [];
+    if (pl.basics) p.push(pl.basics + " Basics");
+    if (pl.all) p.push(pl.all + " All Levels");
+    if (pl.sparring) p.push(pl.sparring + " Sparring");
+    return p.join(" + ");
+  }
+  function planSize(pl) { return (pl.basics || 0) + (pl.all || 0) + (pl.sparring || 0); }
+
+  // Szenarien: wie bisher und je Wochenplan
+  function scenarios(d) {
+    var out = [], dur = d.avgDur * 60, w = CFG.spar.weight;
+    var weeks = S.since ? Math.max(1, (daysBetween(parseDay(S.since), startOfDay(today)) + 1) / 7) : 1;
+    var sparAll = S.sessions.reduce(function (a, s) { return a + sparMin(s); }, 0);
+    function fill(c) {
+      c.ehYear = d.eh + c.ehWeek * WEEKS_PER_YEAR;
+      c.skillYear = skill(c.ehYear);
+      c.etaNext = d.nextH != null && c.ehWeek > 0 ? addDays(today, Math.round(d.toNextH / c.ehWeek * 7)) : null;
+      c.years75 = c.ehWeek > 0 && d.eh < H2 ? (H2 - d.eh) / (c.ehWeek * WEEKS_PER_YEAR) : null;
+      out.push(c);
+    }
+    fill({ name: "Wie bisher", short: "Wie bisher", perWeek: d.rate || 0, label: d.rate ? nf1.format(d.rate) + " Kurse im Schnitt" : "—",
+      hWeek: d.hPerWeek || 0, ehWeek: d.ehPerWeek || 0, sparWeek: sparAll / weeks });
+    CFG.plans.slice(0, 2).forEach(function (pl) {
+      var b = pl.basics || 0, a = pl.all || 0, sp = pl.sparring || 0;
+      var spar = b * Math.min(dur, CFG.spar.basics) + a * Math.min(dur, CFG.spar.all) + sp * dur;
+      var n = b + a + sp;
+      fill({ name: pl.name, short: pl.name, perWeek: n, label: planLabel(pl), hWeek: n * dur / 60,
+        ehWeek: (n * dur + (w - 1) * spar) / 60, sparWeek: spar });
+    });
+    return out;
+  }
+  function loadOf(s) { return s.m * (s.r != null ? s.r : RPE_DEFAULT); }
+  function wdIndex(d) { return (d.getDay() + 6) % 7; }
+  function dayLabel(n) { return n === 0 ? "heute" : n === 1 ? "1 Tag" : nf0.format(n) + " Tage"; }
+  function setChip(id, state, icon, label) {
+    var c = $(id); c.dataset.s = state;
+    c.querySelector("i").textContent = icon;
+    c.querySelector("span").textContent = label;
+  }
+
+  function extras(st, d, today) {
+    var x = {};
+    var t0 = startOfDay(today);
+    var wk = weekBuckets(st, today);
+    x.weeks = wk;
+
+    // Tage mit Training
+    var days = {};
+    st.sessions.forEach(function (s) {
+      var e = days[s.d] || (days[s.d] = { n: 0, min: 0, load: 0, list: [] });
+      e.n++; e.min += s.m; e.load += loadOf(s); e.list.push(s);
+    });
+    x.days = days;
+    var dayKeys = Object.keys(days).sort();
+
+    // Wochenziel und Serie
+    var goal = Math.max(1, CFG.goal);
+    var cur = wk.length ? wk[wk.length - 1] : null;
+    x.goal = goal; x.weekN = cur ? cur.n : 0;
+    // Kranke Wochentage senken das Ziel anteilig (abgerundet). Bleibt nur ein gesunder Wochentag, ist die Woche entschuldigt.
+    wk.forEach(function (w) { w.goal = Math.floor(goal * (5 - w.sickWd) / 5); });
+    if (cur) x.goal = cur.goal || goal;
+    var streak = 0;
+    for (var i = wk.length - 2; i >= 0; i--) {
+      if (wk[i].goal === 0 && wk[i].n === 0) continue;
+      if (wk[i].n >= wk[i].goal) streak++; else break;
+    }
+    if (cur && cur.goal > 0 && cur.n >= cur.goal) streak++;
+    var best = 0, run = 0, hit = 0, done = 0, excused = 0;
+    wk.forEach(function (w, j) {
+      var complete = !w.current;
+      // Die erste Woche zählt nur, wenn sie ganz im Kalenderzeitraum liegt
+      if (j === 0 && st.since && parseDay(st.since) > w.mon) complete = false;
+      if (w.goal === 0 && w.n === 0) { if (complete) excused++; return; }
+      if (w.n >= w.goal) { run++; best = Math.max(best, run); } else if (!w.current) run = 0;
+      if (complete) { done++; if (w.n >= w.goal) hit++; }
+    });
+    x.excused = excused;
+    x.sickWeeks = wk.filter(function (w) { return w.sick > 0; });
+    x.absencesAny = (st.absences || []).length > 0;
+    x.streak = streak; x.bestStreak = best; x.goalHit = hit; x.goalWeeks = done;
+
+    // Gewohnheit: Start aus Startwert und Tempo geschätzt
+    var calWeeks = st.since ? Math.max(1, (daysBetween(parseDay(st.since), t0) + 1) / 7) : 1;
+    var calRate = st.sessions.length / calWeeks;
+    x.habitStart = st.since ? addDays(parseDay(st.since), -Math.round(calRate > 0 ? st.baseSessions / calRate * 7 : 0)) : null;
+    x.habitDays = x.habitStart ? daysBetween(x.habitStart, t0) : 0;
+    x.emptyWeeks = wk.filter(function (w, j) { return !w.current && w.n === 0 && w.goal > 0 && !(j === 0 && parseDay(st.since) > w.mon); });
+
+    // Pausen und Abstände
+    x.lastDay = dayKeys.length ? parseDay(dayKeys[dayKeys.length - 1]) : null;
+    x.sickToday = !!sickMap(st)[dayKey(t0)];
+    x.gapNow = x.lastDay ? daysBetween(x.lastDay, t0) - sickBetween(st, x.lastDay, addDays(t0, 1)) : null;
+    var gaps = [];
+    for (var g = 1; g < dayKeys.length; g++) {
+      var a0 = parseDay(dayKeys[g - 1]), b0 = parseDay(dayKeys[g]), sk = sickBetween(st, a0, b0);
+      gaps.push({ n: daysBetween(a0, b0) - sk, raw: daysBetween(a0, b0), sick: sk, from: dayKeys[g - 1], to: dayKeys[g] });
+    }
+    x.longest = gaps.reduce(function (a, b) { return !a || b.n > a.n ? b : a; }, null);
+    x.avgGap = gaps.length ? gaps.reduce(function (a, b) { return a + b.n; }, 0) / gaps.length : null;
+    x.backToBack = gaps.length ? gaps.filter(function (b) { return b.n === 1; }).length / gaps.length : null;
+
+    // Form (Banister) und Belastungsverhältnis, ab einem eingeschwungenen Startwert
+    var perSession = st.baseSessions ? st.baseHours * 60 / st.baseSessions : 75;
+    var seed = calRate / 7 * perSession * RPE_DEFAULT;
+    var fit = seed, fat = seed, a7 = seed, c28 = seed;
+    var la = 2 / (7 + 1), lc = 2 / (28 + 1);
+    var series = [];
+    if (st.since) {
+      for (var dd = parseDay(st.since); dd <= t0; dd = addDays(dd, 1)) {
+        var k = dayKey(dd), L = days[k] ? days[k].load : 0;
+        fit += (L - fit) / TAU_FIT;
+        fat += (L - fat) / TAU_FAT;
+        a7 = L * la + a7 * (1 - la);
+        c28 = L * lc + c28 * (1 - lc);
+        series.push({ d: dd, k: k, L: L, fit: fit, fat: fat, acwr: c28 > 0 ? a7 / c28 : null });
+      }
+    }
+    x.series = series;
+    var lastS = series[series.length - 1];
+    x.fit = lastS ? lastS.fit : 0; x.fat = lastS ? lastS.fat : 0;
+    x.form = x.fit - x.fat;
+    x.formPct = x.fit > 0 ? x.form / x.fit * 100 : 0;
+    x.acwr = lastS ? lastS.acwr : null;
+    var last7 = series.slice(-7).map(function (p) { return p.L; });
+    x.load7 = last7.reduce(function (a, b) { return a + b; }, 0);
+    var mean = last7.length ? x.load7 / last7.length : 0;
+    var sd = last7.length ? Math.sqrt(last7.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / last7.length) : 0;
+    x.mono = sd > 0 ? mean / sd : null;
+    x.n7 = st.sessions.filter(function (s) { return s.d > dayKey(addDays(t0, -7)); }).length;
+    x.rpeCount = st.sessions.filter(function (s) { return s.r != null; }).length;
+
+    // Kurs-Mix
+    var months = [], mIdx = {};
+    st.sessions.forEach(function (s) {
+      var dd = parseDay(s.d), key = dd.getFullYear() + "-" + dd.getMonth();
+      if (mIdx[key] == null) { mIdx[key] = months.length; months.push({ date: new Date(dd.getFullYear(), dd.getMonth(), 1), b: 0, a: 0, s: 0, o: 0 }); }
+      var c = classify(s), mo = months[mIdx[key]];
+      if (c.level === "Basics") mo.b++; else if (c.level === "All Levels") mo.a++; else if (c.level === "Sparring") mo.s++; else mo.o++;
+    });
+    months.sort(function (p, q) { return p.date - q.date; });
+    x.months = months;
+    function allShare(list) {
+      var n = list.length; if (!n) return null;
+      return list.filter(function (s) { return classify(s).level === "All Levels"; }).length / n;
+    }
+    var cut = dayKey(addDays(t0, -27));
+    var first = st.since ? dayKey(addDays(parseDay(st.since), 27)) : null;
+    x.allFirst = first ? allShare(st.sessions.filter(function (s) { return s.d <= first; })) : null;
+    x.allLast = allShare(st.sessions.filter(function (s) { return s.d >= cut; }));
+    x.kick = st.sessions.filter(function (s) { return classify(s).style === "Kickboxen"; }).length;
+    x.box = st.sessions.length - x.kick;
+    x.spar = st.sessions.filter(function (s) { return s.sp; }).length;
+
+    // Wochentage und Uhrzeit
+    var wdN = [0, 0, 0, 0, 0, 0, 0], times = {};
+    st.sessions.forEach(function (s) { wdN[wdIndex(parseDay(s.d))]++; times[s.t] = (times[s.t] || 0) + 1; });
+    x.wdN = wdN;
+    x.topTime = Object.keys(times).sort(function (p, q) { return times[q] - times[p]; })[0] || null;
+    x.topTimeN = x.topTime ? times[x.topTime] : 0;
+
+    // Meilensteine: ein Termin je Szenario (wie bisher und je Wochenplan), gleiche Spalten wie im Wochenplan
+    var ms = [], sc = scenarios(d);
+    var unitsN = [50, 75, 100, 150, 200, 250, 300, 400, 500, 750, 1000];
+    var unitsH = [100, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000];
+    var nN = unitsN.filter(function (v) { return v > d.count; }).slice(0, 2);
+    var nH = unitsH.filter(function (v) { return v > d.hours; }).slice(0, 2);
+    function etaAt(left, perWeek) { return perWeek > 0 ? addDays(today, Math.round(left / perWeek * 7)) : null; }
+    nN.forEach(function (v) {
+      var left = v - d.count;
+      ms.push({ name: nf0.format(v) + " Einheiten", left: "noch " + nf0.format(left) + (left === 1 ? " Einheit" : " Einheiten"),
+        etas: sc.map(function (c) { return etaAt(left, c.perWeek); }) });
+    });
+    nH.forEach(function (v) {
+      var left = v - d.hours;
+      ms.push({ name: nf0.format(v) + " Stunden", left: "noch " + nf1.format(left) + " h",
+        etas: sc.map(function (c) { return etaAt(left, c.hWeek); }) });
+    });
+    if (d.nextH != null) {
+      ms.push({ name: PHASES[d.phase + 1].name, left: "noch " + nf0.format(Math.round(d.toNextH)) + " h gewichtet · Modell",
+        etas: sc.map(function (c) { return c.etaNext; }) });
+    }
+    // Reihenfolge nach dem bisherigen Tempo; ohne Tempo nach dem ersten Plan
+    function firstEta(q) { for (var i = 0; i < q.etas.length; i++) if (q.etas[i]) return q.etas[i].getTime(); return Infinity; }
+    ms.sort(function (p, q) { return firstEta(p) - firstEta(q); });
+    x.miles = ms.slice(0, 5);
+    x.mileCols = sc;
+    return x;
+  }
+
+  // ---------- Dranbleiben ----------
+  function renderHabit(d, x) {
+    // Wochenziel
+    var frac = Math.min(1, x.weekN / x.goal), C = 2 * Math.PI * 26;
+    $("g-ring").setAttribute("stroke-dasharray", (frac * C).toFixed(1) + " " + C.toFixed(1));
+    $("g-ring").style.visibility = frac > 0 ? "visible" : "hidden";
+    setValue("g-value", nf0.format(x.weekN), " / " + nf0.format(x.goal));
+    setText("g-week", x.weekN >= x.goal ? "diese Woche geschafft" : "diese Woche, noch " + (x.goal - x.weekN));
+    setText("g-streak", "Serie: " + nf0.format(x.streak) + (x.streak === 1 ? " Woche" : " Wochen") + " in Folge · Rekord " + nf0.format(x.bestStreak) +
+      (x.goalWeeks ? " · " + x.goalHit + " von " + x.goalWeeks + " Wochen erreicht" : "") +
+      (x.excused ? " · " + x.excused + (x.excused === 1 ? " Woche" : " Wochen") + " krank, zählt nicht" : ""));
+
+    // Gewohnheit
+    if (x.habitStart) {
+      setValue("h-value", "≈ " + nf0.format(x.habitDays), " Tage");
+      var solid = x.habitDays >= HABIT_DAYS;
+      setChip("h-chip", solid ? "good" : "warn", solid ? "✓" : "…", solid ? "gefestigt, läuft wahrscheinlich automatisch" : "im Aufbau, noch ≈ " + (HABIT_DAYS - x.habitDays) + " Tage");
+      $("h-track").style.width = Math.min(100, x.habitDays / HABIT_DAYS * 100) + "%";
+      var ew = x.emptyWeeks.length;
+      setText("h-sub", "Start geschätzt ≈ " + dfMonthYear.format(x.habitStart) + " · " +
+        (ew ? ew + (ew === 1 ? " Woche" : " Wochen") + " ohne Training (KW " + x.emptyWeeks.map(function (w) { return w.kw; }).join(", ") + ")" : "keine Woche ohne Training") +
+        (x.sickWeeks.length ? " · krank in KW " + x.sickWeeks.map(function (w) { return w.kw; }).join(", ") + ", zählt nicht als Pause" : ""));
+    }
+
+    // Pause
+    if (x.gapNow != null) {
+      setValue("p-value", x.gapNow === 0 ? "heute" : nf0.format(x.gapNow), x.gapNow === 0 ? "" : x.gapNow === 1 ? " Tag" : " Tage");
+      if (x.sickToday) setChip("p-chip", "none", "+", "krank, gute Besserung");
+      else if (x.gapNow < 7) setChip("p-chip", "good", "✓", "im Rhythmus");
+      else if (x.gapNow <= 14) setChip("p-chip", "warn", "!", "Timing lässt nach");
+      else setChip("p-chip", "crit", "!", "Ausdauer sinkt");
+      setText("p-sub", x.longest ? "Längste Pause: " + dayLabel(x.longest.n) + " (" + dfDM.format(parseDay(x.longest.from)) + "–" + dfDM.format(parseDay(x.longest.to)) + ")" +
+        (x.absencesAny ? ", Kranktage abgezogen" : "") : "—");
+      setText("p-sub2", x.avgGap != null ? "Ø " + nf1.format(x.avgGap) + " Tage Abstand · " + nf0.format(x.backToBack * 100) + " % am Folgetag" : "");
+    }
+  }
+
+  // ---------- Form ----------
+  function renderFormStats(x) {
+    var f = Math.round(x.form);
+    setValue("f-form", (f > 0 ? "+" : "") + nf0.format(f), " (" + (x.formPct > 0 ? "+" : "") + nf0.format(x.formPct) + " %)");
+    if (x.formPct > 10) setChip("f-form-chip", "good", "↑", "frisch, gut für harte Einheiten");
+    else if (x.formPct >= -10) setChip("f-form-chip", "good", "✓", "ausgeglichen");
+    else if (x.formPct >= -30) setChip("f-form-chip", "warn", "↗", "im Aufbau, leicht müde");
+    else setChip("f-form-chip", "crit", "!", "stark belastet");
+
+    if (x.acwr != null) {
+      $("f-acwr").textContent = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x.acwr);
+      if (x.acwr < 0.8) setChip("f-acwr-chip", "warn", "↓", "weniger als sonst");
+      else if (x.acwr <= 1.3) setChip("f-acwr-chip", "good", "✓", "im grünen Bereich");
+      else if (x.acwr <= 1.5) setChip("f-acwr-chip", "warn", "↑", "mehr als sonst");
+      else setChip("f-acwr-chip", "crit", "!", "deutlicher Sprung");
+    }
+    setValue("f-week", nf0.format(Math.round(x.load7)), " AU");
+    setText("f-week-sub", nf0.format(x.n7) + (x.n7 === 1 ? " Einheit" : " Einheiten") + " · Minuten × RPE");
+    if (x.mono != null) {
+      $("f-mono").textContent = nf1.format(x.mono);
+      setText("f-mono-sub", x.mono > 2 ? "zu gleichförmig, Tage variieren" : "abwechslungsreich (unter 2)");
+    } else { $("f-mono").textContent = "—"; setText("f-mono-sub", "kein Training in 7 Tagen"); }
+
+    var hint = $("f-hint"); hint.textContent = "";
+    var n = S.sessions.length;
+    var txt = x.rpeCount
+      ? "RPE in " + x.rpeCount + " von " + n + " Einheiten eingetragen, für den Rest wird " + RPE_DEFAULT + " angenommen. "
+      : "Noch keine RPE-Werte, deshalb wird überall " + RPE_DEFAULT + " angenommen. ";
+    hint.appendChild(document.createTextNode(txt + "Genauer wird es, wenn du nach dem Training "));
+    var c = document.createElement("code"); c.textContent = "RPE 7"; hint.appendChild(c);
+    hint.appendChild(document.createTextNode(" in die Notiz des Termins schreibst (0 = Pause, 10 = Maximum)."));
+  }
+
+  function niceStep(max, ticks) {
+    var raw = max / ticks, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+  }
+
+  function drawForm(x) {
+    var box = $("form"); box.textContent = "";
+    var ser = x.series;
+    if (ser.length < 2) { var p = document.createElement("p"); p.className = "empty"; p.textContent = "Erscheint nach dem ersten Import."; box.appendChild(p); return; }
+    var W = Math.max(280, box.clientWidth || 600), narrow = W < 560, H = narrow ? 220 : 260;
+    var m = { l: 44, r: narrow ? 14 : 84, t: 12, b: 30 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var ymaxRaw = ser.reduce(function (a, q) { return Math.max(a, q.fit, q.fat); }, 0) * 1.1;
+    var ystep = niceStep(ymaxRaw, 4), ymax = Math.ceil(ymaxRaw / ystep) * ystep;
+    var n = ser.length;
+    function sx(i) { return m.l + i / (n - 1) * pw; }
+    function sy(v) { return m.t + (1 - v / ymax) * ph; }
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img",
+      "aria-label": "Fitness " + nf0.format(x.fit) + ", Ermüdung " + nf0.format(x.fat) + ", Form " + nf0.format(x.form) }, box);
+    for (var v = 0; v <= ymax + 0.001; v += ystep) {
+      if (v > 0) el("line", { x1: m.l, x2: m.l + pw, y1: sy(v), y2: sy(v), class: "grid" }, svg);
+      el("text", { x: m.l - 8, y: sy(v) + 4, "text-anchor": "end" }, svg, nf0.format(v));
+    }
+    el("line", { x1: m.l, x2: m.l + pw, y1: sy(0), y2: sy(0), class: "baseline" }, svg);
+    // Monatsachse
+    var lastMonth = -1;
+    ser.forEach(function (q, i) {
+      if (q.d.getDate() === 1 || i === 0) {
+        if (q.d.getMonth() === lastMonth) return;
+        lastMonth = q.d.getMonth();
+        if (i === 0 && q.d.getDate() > 20) return;
+        if (sx(i) > sx(n - 1) - 44) return;
+        el("text", { x: sx(i), y: H - m.b + 18, "text-anchor": i === 0 ? "start" : "middle" }, svg, i === 0 ? dfDM.format(q.d) : dfMonth.format(q.d));
+      }
+    });
+    el("text", { x: sx(n - 1), y: H - m.b + 18, "text-anchor": "end" }, svg, "heute");
+    // Trainingstage
+    ser.forEach(function (q, i) { if (q.L > 0) el("rect", { x: sx(i) - 1, y: sy(0) - 8, width: 2, height: 8, rx: 1, class: "tick-day" }, svg); });
+    function line(key) {
+      return ser.map(function (q, i) { return (i ? "L" : "M") + sx(i).toFixed(1) + "," + sy(q[key]).toFixed(1); }).join("");
+    }
+    el("path", { d: line("fat"), class: "ln-fat" }, svg);
+    el("path", { d: line("fit"), class: "ln-fit" }, svg);
+    // Direkte Beschriftung am Ende
+    if (!narrow) {
+      var yF = sy(x.fit), yA = sy(x.fat);
+      if (Math.abs(yF - yA) < 16) { var mid = (yF + yA) / 2; if (yF < yA) { yF = mid - 8; yA = mid + 8; } else { yF = mid + 8; yA = mid - 8; } }
+      el("text", { x: m.l + pw + 8, y: yF + 4, class: "ln-label" }, svg, "Fitness");
+      el("text", { x: m.l + pw + 8, y: yA + 4, class: "ln-label" }, svg, "Ermüdung");
+    }
+    // Hover
+    var cross = el("line", { y1: m.t, y2: m.t + ph, class: "cross", visibility: "hidden" }, svg);
+    var h1 = el("circle", { r: 4, class: "hd-fat", visibility: "hidden" }, svg);
+    var h2 = el("circle", { r: 4, class: "hd-fit", visibility: "hidden" }, svg);
+    var hit = el("rect", { x: m.l, y: m.t, width: pw, height: ph, class: "hit" }, svg);
+    var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip);
+    function move(ev) {
+      var r = svg.getBoundingClientRect(), scale = W / r.width;
+      var i = Math.max(0, Math.min(n - 1, Math.round(((ev.clientX - r.left) * scale - m.l) / pw * (n - 1))));
+      var q = ser[i], cx = sx(i);
+      cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+      h1.setAttribute("cx", cx); h1.setAttribute("cy", sy(q.fat)); h1.setAttribute("visibility", "visible");
+      h2.setAttribute("cx", cx); h2.setAttribute("cy", sy(q.fit)); h2.setAttribute("visibility", "visible");
+      var lines = ["Fitness " + nf0.format(q.fit) + " · Ermüdung " + nf0.format(q.fat), "Form " + (q.fit - q.fat > 0 ? "+" : "") + nf0.format(q.fit - q.fat)];
+      if (x.days[q.k]) x.days[q.k].list.forEach(function (s) { lines.push(s.t + " " + s.title + (s.r != null ? " · RPE " + nf1.format(s.r) : "")); });
+      tipLines(tip, dfRow.format(q.d), lines);
+      placeTip(tip, box, cx / scale, Math.min(sy(q.fit), sy(q.fat)) / scale);
+    }
+    function leave() { [cross, h1, h2].forEach(function (e) { e.setAttribute("visibility", "hidden"); }); tip.hidden = true; }
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerdown", move);
+    hit.addEventListener("pointerleave", leave);
+  }
+
+  // ---------- Trainingskalender ----------
+  function drawHeat(x) {
+    var box = $("heat"); box.textContent = "";
+    if (!S.since || !S.sessions.length) { var p = document.createElement("p"); p.className = "empty"; p.textContent = "Erscheint nach dem ersten Import."; box.appendChild(p); return; }
+    var t0 = startOfDay(today), since = parseDay(S.since);
+    var start = mondayOf(since), weeks = Math.round(daysBetween(start, mondayOf(t0)) / 7) + 1;
+    var W = Math.max(240, box.clientWidth || 400);
+    var lab = 24, top = 16, gap = 3;
+    var cell = Math.max(8, Math.min(26, Math.floor((W - lab) / weeks) - gap));
+    var ROWS = 5; // nur Mo–Fr
+    var H = top + ROWS * (cell + gap);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": "Trainingskalender, " + S.sessions.length + " Einheiten" }, box);
+    [0, 2, 4].forEach(function (r) { el("text", { x: 0, y: top + r * (cell + gap) + cell - 2 }, svg, WD[r]); });
+    var defs = el("defs", {}, svg);
+    var pat = el("pattern", { id: "sick-hatch", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 5, height: 5, class: "hatch-bg" }, pat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 5, class: "hatch-ln" }, pat);
+    var sm = sickMap(S);
+    var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+    var lastM = -1;
+    for (var w = 0; w < weeks; w++) {
+      var mon = addDays(start, w * 7), cx = lab + w * (cell + gap);
+      var firstOfMonth = null;
+      for (var r = 0; r < ROWS; r++) {
+        var dd = addDays(mon, r);
+        if (dd < since || dd > t0) continue;
+        if (dd.getMonth() !== lastM) { firstOfMonth = dd; lastM = dd.getMonth(); }
+        var k = dayKey(dd), e = x.days[k], n = e ? e.n : 0;
+        var sickD = !n && sm[k];
+        var c = el("rect", { x: cx, y: top + r * (cell + gap), width: cell, height: cell, class: "cell " + (sickD ? "sick" : "c" + Math.min(2, n)) }, svg);
+        if (sickD) c.setAttribute("fill", "url(#sick-hatch)");
+        (function (c, dd, e, why) {
+          function show() {
+            svg.querySelectorAll(".cell.hot").forEach(function (q) { q.classList.remove("hot"); });
+            c.classList.add("hot");
+            var lines = e ? e.list.map(function (s) { return s.t + " " + s.title; }) : [why ? why.charAt(0).toUpperCase() + why.slice(1) : "kein Training"];
+            tipLines(tip, dfRow.format(dd), lines);
+            var rr = svg.getBoundingClientRect(), scale = W / rr.width;
+            placeTip(tip, box, (Number(c.getAttribute("x")) + cell / 2) / scale, Number(c.getAttribute("y")) / scale);
+          }
+          c.addEventListener("pointerenter", show);
+          c.addEventListener("pointerdown", show);
+          c.addEventListener("pointerleave", function () { tip.hidden = true; c.classList.remove("hot"); });
+        })(c, dd, e, sm[k]);
+      }
+      if (firstOfMonth && (w === 0 || firstOfMonth.getDate() <= 7)) el("text", { x: cx, y: 11 }, svg, dfMonth.format(firstOfMonth));
+    }
+    box.appendChild(tip);
+  }
+
+  function drawWeekdays(x) {
+    var box = $("wday"); box.textContent = "";
+    var W = Math.max(240, box.clientWidth || 400), H = 120;
+    var m = { l: 4, r: 4, t: 16, b: 20 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var max = Math.max(1, Math.max.apply(null, x.wdN));
+    var DAYS = 5; // nur Mo–Fr
+    var band = pw / DAYS, bw = Math.min(34, band - 10);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img",
+      "aria-label": "Einheiten nach Wochentag: " + WD.slice(0, DAYS).map(function (n, i) { return n + " " + x.wdN[i]; }).join(", ") }, box);
+    el("line", { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, class: "baseline" }, svg);
+    x.wdN.slice(0, DAYS).forEach(function (v, i) {
+      var cx = m.l + band * i + band / 2, h = v / max * ph, y = m.t + ph - h, xx = cx - bw / 2, r = Math.min(4, h);
+      if (v > 0) el("path", { d: "M" + xx + "," + (m.t + ph) + "V" + (y + r) + "Q" + xx + "," + y + " " + (xx + r) + "," + y + "H" + (xx + bw - r) + "Q" + (xx + bw) + "," + y + " " + (xx + bw) + "," + (y + r) + "V" + (m.t + ph) + "Z", class: "wbar" }, svg);
+      el("text", { x: cx, y: y - 5, "text-anchor": "middle", class: "val-label" }, svg, String(v));
+      el("text", { x: cx, y: H - 4, "text-anchor": "middle" }, svg, WD[i]);
+    });
+    var order = x.wdN.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+    var top = order.filter(function (o) { return o[0] > 0 && o[0] >= order[0][0] * 0.8; }).slice(0, 2).map(function (o) { return WD_LONG[o[1]]; });
+    setText("wday-facts", top.length ? "Meist " + top.join(" und ") + (x.topTime ? ", am häufigsten um " + x.topTime + " Uhr (" + x.topTimeN + "×)" : "") + "." : "");
+  }
+
+  // ---------- Kurs-Mix ----------
+  function drawMix(x) {
+    var box = $("mix"); box.textContent = "";
+    var months = x.months;
+    if (!months.length) { var p = document.createElement("p"); p.className = "empty"; p.textContent = "Erscheint nach dem ersten Import."; box.appendChild(p); return; }
+    var W = Math.max(240, box.clientWidth || 400), H = 190;
+    var m = { l: 26, r: 6, t: 12, b: 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var maxN = months.reduce(function (a, q) { return Math.max(a, q.a + q.b + q.s + q.o); }, 0);
+    var ystep = maxN <= 6 ? 1 : maxN <= 12 ? 2 : 5, ymax = Math.ceil(Math.max(maxN, 4) / ystep) * ystep;
+    function sy(v) { return m.t + (1 - v / ymax) * ph; }
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": "Basics und All Levels pro Monat" }, box);
+    for (var v = 0; v <= ymax; v += ystep) {
+      if (v > 0) el("line", { x1: m.l, x2: m.l + pw, y1: sy(v), y2: sy(v), class: "grid" }, svg);
+      el("text", { x: m.l - 8, y: sy(v) + 4, "text-anchor": "end" }, svg, String(v));
+    }
+    el("line", { x1: m.l, x2: m.l + pw, y1: sy(0), y2: sy(0), class: "baseline" }, svg);
+    var band = pw / months.length, bw = Math.min(56, band - 16);
+    var tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+    var hasOther = false, hasSpar = false;
+    months.forEach(function (q, i) {
+      var cx = m.l + band * i + band / 2, xx = cx - bw / 2, base = 0;
+      var parts = [[q.b, "seg-1"], [q.a, "seg-2"], [q.s, "seg-3"], [q.o, "seg-o"]].filter(function (pp) { return pp[0] > 0; });
+      if (q.o) hasOther = true;
+      if (q.s) hasSpar = true;
+      parts.forEach(function (pp, j) {
+        var y0 = sy(base), y1 = sy(base + pp[0]);
+        var isTop = j === parts.length - 1, r = isTop ? Math.min(4, y0 - y1) : 0;
+        var gapPx = j > 0 ? 2 : 0;
+        var dpath = "M" + xx + "," + (y0 - gapPx) + "V" + (y1 + r) + (r ? "Q" + xx + "," + y1 + " " + (xx + r) + "," + y1 : "") + "H" + (xx + bw - r) +
+          (r ? "Q" + (xx + bw) + "," + y1 + " " + (xx + bw) + "," + (y1 + r) : "") + "V" + (y0 - gapPx) + "Z";
+        el("path", { d: dpath, class: pp[1] }, svg);
+        base += pp[0];
+      });
+      var tot = q.a + q.b + q.s + q.o;
+      el("text", { x: cx, y: sy(tot) - 5, "text-anchor": "middle", class: "val-label" }, svg, nf0.format(Math.round(q.a / tot * 100)) + (band > 110 ? " % All Levels" : " %"));
+      el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg, dfMonth.format(q.date));
+      var hitR = el("rect", { x: m.l + band * i, y: m.t, width: band, height: ph, class: "hit" }, svg);
+      function show() {
+        tipLines(tip, dfMonthYear.format(q.date), ["Basics " + q.b + " · All Levels " + q.a + (q.s ? " · Sparring " + q.s : "") + (q.o ? " · Sonstige " + q.o : ""), nf0.format(q.a / tot * 100) + " % All Levels"]);
+        var rr = svg.getBoundingClientRect(), scale = W / rr.width;
+        placeTip(tip, box, cx / scale, sy(tot) / scale);
+      }
+      hitR.addEventListener("pointerenter", show);
+      hitR.addEventListener("pointerdown", show);
+      hitR.addEventListener("pointerleave", function () { tip.hidden = true; });
+    });
+    box.appendChild(tip);
+    $("mix-other-key").hidden = !hasOther;
+    $("mix-spar-key").hidden = !hasSpar;
+    var f = "";
+    if (x.allFirst != null && x.allLast != null) {
+      f = "All-Levels-Anteil: erste 4 Wochen " + nf0.format(x.allFirst * 100) + " %, letzte 4 Wochen " + nf0.format(x.allLast * 100) + " %";
+      f += x.allLast > x.allFirst + 0.05 ? ". Du gehst öfter zu den Fortgeschrittenen." : x.allLast < x.allFirst - 0.05 ? ". Zuletzt mehr Basics." : ". Etwa gleich geblieben.";
+    }
+    setText("mix-facts", f);
+  }
+
+  function drawStyle(x) {
+    var box = $("style"); box.textContent = "";
+    var tot = x.kick + x.box; if (!tot) return;
+    var W = Math.max(240, box.clientWidth || 400), BH = 14, H = BH + 22;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img",
+      "aria-label": "Kickboxen " + x.kick + ", Boxen " + x.box }, box);
+    var wK = x.kick / tot * W, g = x.kick && x.box ? 2 : 0;
+    if (x.kick) el("rect", { x: 0, y: 0, width: Math.max(0, wK - g / 2), height: BH, rx: 4, class: "seg-a" }, svg);
+    if (x.box) el("rect", { x: wK + g / 2, y: 0, width: Math.max(0, W - wK - g / 2), height: BH, rx: 4, class: "seg-b" }, svg);
+    // Beschriftung unter dem Balken in Textfarbe, die Farbfläche trägt nur die Zuordnung
+    el("text", { x: 0, y: BH + 17, "text-anchor": "start", class: "seg-label" }, svg, "Kickboxen " + x.kick + " · " + nf0.format(x.kick / tot * 100) + " %");
+    el("text", { x: W, y: BH + 17, "text-anchor": "end", class: "seg-label" }, svg, "Boxen " + x.box + " · " + nf0.format(x.box / tot * 100) + " %");
+    var sMin = S.sessions.reduce(function (a, s) { return a + sparMin(s); }, 0);
+    var weeks = S.since ? Math.max(1, (daysBetween(parseDay(S.since), startOfDay(today)) + 1) / 7) : 1;
+    var cut28 = dayKey(addDays(startOfDay(today), -27));
+    var s28 = S.sessions.filter(function (s) { return s.d >= cut28; }).reduce(function (a, s) { return a + sparMin(s); }, 0);
+    var txt = "Sparring-Zeit seit " + dfDM.format(parseDay(S.since)) + ": " + nf1.format(sMin / 60) + " h, im Schnitt " + nf0.format(sMin / weeks) +
+      " min pro Woche, zuletzt " + nf0.format(s28 / 4) + " min. " + (x.spar ? "Reine Sparring-Kurse: " + x.spar + ". " : "") +
+      "Ein Kurs mit „Sparring“ in Titel oder Notiz zählt komplett als Sparring.";
+    setText("spar-facts", txt);
+  }
+
+  // ---------- Meilensteine & Energie ----------
+  function renderMiles(d, x) {
+    var tbl = $("miles"), cols = x.mileCols; tbl.textContent = "";
+    tbl.style.setProperty("--cols", cols.length);
+    var head = document.createElement("thead"), hr = document.createElement("tr");
+    hr.appendChild(document.createElement("th"));
+    cols.forEach(function (c) { var th = document.createElement("th"); th.className = "num"; th.scope = "col"; th.textContent = c.name; hr.appendChild(th); });
+    head.appendChild(hr); tbl.appendChild(head);
+    var body = document.createElement("tbody");
+    x.miles.forEach(function (q) {
+      var tr = document.createElement("tr"), td = document.createElement("td");
+      var a = document.createElement("span"); a.className = "m-name"; a.textContent = q.name; td.appendChild(a);
+      var b = document.createElement("span"); b.className = "m-sub"; b.textContent = q.left; td.appendChild(b);
+      tr.appendChild(td);
+      q.etas.forEach(function (eta, i) {
+        var t = document.createElement("td"); t.className = "num"; t.dataset.label = cols[i].name;
+        t.textContent = eta ? dfLong.format(eta) : "—";
+        tr.appendChild(t);
+      });
+      body.appendChild(tr);
+    });
+    tbl.appendChild(body);
+    setText("miles-hint", "Kurse pro Woche: " + cols.map(function (c, i) {
+      return (i ? c.name : "wie bisher") + " " + (c.perWeek > 0 ? nf1.format(c.perWeek).replace(",0", "") : "—");
+    }).join(" · ") + ". Einheiten und Stunden hängen nur von der Kurszahl ab" +
+      (CFG.spar.weight !== 1 ? ", die Phase auch vom Sparring-Anteil." : "."));
+    var kg = CFG.kg, lo = 5.3 * kg * d.hours, hi = 10.3 * kg * d.hours;
+    var perLo = 5.3 * kg * d.avgDur, perHi = 10.3 * kg * d.avgDur;
+    setValue("kcal-total", "≈ " + nf0.format(Math.round(lo / 1000)) + "–" + nf0.format(Math.round(hi / 1000)) + " Tsd.", " kcal");
+    setText("kcal-sub", nf0.format(Math.round(perLo / 10) * 10) + "–" + nf0.format(Math.round(perHi / 10) * 10) + " kcal pro Einheit, je nach Tempo · gerechnet mit " + nf0.format(kg) + " kg (in kickbox-sync.sh änderbar) · entspricht ≈ " +
+      nf1.format(lo / 7700) + "–" + nf1.format(hi / 7700) + " kg Körperfett");
+  }
+
+  function renderPlan(d, x) {
+    var sc = scenarios(d), w = CFG.spar.weight, pl = CFG.plans[0];
+    setText("pt-1", sc[1] ? sc[1].name : ""); setText("pt-2", sc[2] ? sc[2].name : "");
+    setText("k-scen-1", sc[1] ? sc[1].name + " in 1 Jahr" : ""); setText("k-scen-2", sc[2] ? sc[2].name + " in 1 Jahr" : "");
+    setText("plan-sub", "Diese Woche gegen „" + pl.name + "“ (" + planLabel(pl) + ")" + (w !== 1 ? ". Sparring-Minuten zählen für die Skill-Kurve " + nf1.format(w).replace(",0", "") + "-fach." : "."));
+    // Diese Woche je Kursart
+    var wk = x.weeks.length ? x.weeks[x.weeks.length - 1] : null, mon = wk ? dayKey(wk.mon) : "9999";
+    var done = { Basics: 0, "All Levels": 0, Sparring: 0 };
+    S.sessions.forEach(function (s) { if (s.d >= mon) { var lv = classify(s).level; if (done[lv] != null) done[lv]++; } });
+    var box = $("plan-week"); box.textContent = "";
+    [["Basics", pl.basics, 1], ["All Levels", pl.all, 2], ["Sparring", pl.sparring, 3]].forEach(function (r) {
+      if (!r[1] && !done[r[0]]) return;
+      var div = document.createElement("div"); div.className = "pw pw-" + r[2];
+      var head = document.createElement("div"); head.className = "pw-head";
+      var b = document.createElement("b"); b.textContent = r[0]; head.appendChild(b);
+      var sp = document.createElement("span"); sp.textContent = done[r[0]] + " / " + r[1] + (done[r[0]] >= r[1] && r[1] ? " ✓" : ""); head.appendChild(sp);
+      div.appendChild(head);
+      var tr = document.createElement("div"); tr.className = "track";
+      var f = document.createElement("span"); f.className = "track-fill"; f.style.width = (r[1] ? Math.min(100, done[r[0]] / r[1] * 100) : 100) + "%";
+      tr.appendChild(f); div.appendChild(tr); box.appendChild(div);
+    });
+    // Vergleich
+    var rows = [
+      ["Kurse pro Woche", function (c) { return c.label; }, true],
+      ["Stunden pro Woche", function (c) { return nf1.format(c.hWeek) + " h"; }],
+      ["Sparring pro Woche", function (c) { return nf0.format(Math.round(c.sparWeek)) + " min"; }],
+      w !== 1 ? ["Gewichtet pro Woche", function (c) { return nf1.format(c.ehWeek) + " h"; }] : null,
+      ["Skill in 1 Jahr", function (c) { return nf1.format(c.skillYear) + " %"; }, false, true],
+      d.nextH != null ? [PHASES[d.phase + 1].name, function (c) { return c.etaNext ? "≈ " + dfLong.format(c.etaNext) : "—"; }] : null,
+      d.phase < 2 ? ["Autonome Phase in", function (c) { return c.years75 != null ? "≈ " + nf1.format(c.years75) + " Jahren" : "—"; }] : null
+    ].filter(Boolean);
+    var tb = $("plan-rows"); tb.textContent = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr"); if (r[3]) tr.className = "hl";
+      var th = document.createElement("td"); th.textContent = r[0]; tr.appendChild(th);
+      sc.forEach(function (c) { var td = document.createElement("td"); td.className = "num" + (r[2] ? " wraptext" : ""); td.textContent = r[1](c); tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    // Hinweis unter der Skill-Kurve
+    setText("curve-sub", w !== 1 ? "Skill in % deiner persönlichen Obergrenze, nach gewichteten Trainingsstunden (Sparring " + nf1.format(w).replace(",0", "") + "-fach)" : "Skill in % deiner persönlichen Obergrenze, nach Gesamtstunden");
+    setText("curve-hint", w !== 1 ? "Gewichtet: " + nf1.format(d.eh) + " h statt " + nf1.format(d.hours) + " h echter Trainingszeit. Sparring kommt dem Kampf am nächsten und zählt deshalb mehr. Pro Kurs angenommen: All Levels " + CFG.spar.all + " min, Basics " + CFG.spar.basics + " min Touch-Sparring, Sparring-Kurs komplett." : "");
+  }
+
+  function renderExtras(d) {
+    var x = extras(S, d, today);
+    renderPlan(d, x);
+    renderHabit(d, x);
+    renderFormStats(x);
+    drawForm(x);
+    drawHeat(x);
+    drawWeekdays(x);
+    drawMix(x);
+    drawStyle(x);
+    renderMiles(d, x);
+    return x;
+  }
+
+  // ---------- Tabelle ----------
+  function renderRows() {
+    var tb = $("rows"); tb.textContent = "";
+    setText("list-count", S.sessions.length ? "(" + S.sessions.length + ", neueste zuerst)" : "(noch keine)");
+    for (var i = S.sessions.length - 1; i >= 0; i--) {
+      var s = S.sessions[i], tr = document.createElement("tr");
+      [[dfRow.format(parseDay(s.d)), ""], [s.t, ""], [s.title || "—", "title"], [durLabel(s.m / 60), "num"]].forEach(function (c) {
+        var td = document.createElement("td"); td.textContent = c[0]; if (c[1]) td.className = c[1]; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+  }
+
+  // ---------- Status ----------
+  function renderStatus() {
+    var st = $("status"), txt;
+    if (loadState === "wait") { st.dataset.state = "wait"; txt = "Lade gespeicherte Daten …"; }
+    else if (loadState === "slow") { st.dataset.state = "wait"; txt = "Gespeicherte Daten noch nicht erreichbar"; }
+    else if (loadState === "bad") { st.dataset.state = "bad"; txt = "Gespeicherte Daten nicht erreichbar"; }
+    else if (S.importedAt) { st.dataset.state = "ok"; txt = "Kalender-Stand vom " + dfStamp.format(new Date(S.importedAt)); }
+    else { st.dataset.state = "wait"; txt = "Noch keine Kalenderdaten"; }
+        setText("status-text", txt);
+  }
+
+  function current() {
+    var d = derive(S, today);
+    d.ready = loadState === "ok";
+    return d;
+  }
+  function renderAll() {
+    today = new Date();
+    var d = current();
+    renderStatus();
+    if (d.ready) renderKpis(d);
+    drawCurve(d);
+    if (d.ready) { drawWeeks(d, weekBuckets(S, today)); renderRows(); renderExtras(d); }
+  }
+
+  // ---------- Import ----------
+  function parseExport(text) {
+    var obj;
+    try { obj = JSON.parse(text); } catch (e) { return { error: "Das ist kein gültiger Export. Bitte die komplette Ausgabe des Skripts einfügen." }; }
+    if (!obj || obj.kind !== "kickbox-export" || !Array.isArray(obj.sessions)) {
+      return { error: "Das sieht nicht nach einem Export von kickbox-sync.sh aus." };
+    }
+    if (typeof obj.since !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(obj.since)) return { error: "Im Export fehlt das Startdatum." };
+    var sessions = cleanSessions(obj.sessions);
+    return { since: obj.since, exportedAt: typeof obj.exportedAt === "string" ? obj.exportedAt : null, sessions: sessions };
+  }
+  // ---------- Kalender aktualisieren ----------
+  // Klappt nur, wenn die Seite über Kickbox.command (lokaler Helfer) geöffnet wurde.
+  var served = location.protocol === "http:" && /^(127\.0\.0\.1|localhost):8765$/.test(location.host);
+  $("sync").addEventListener("click", function () {
+    var b = this, msg = $("sync-msg");
+    msg.removeAttribute("data-tone");
+    if (!served) {
+      msg.dataset.tone = "bad";
+      msg.textContent = "Bitte das Dashboard über Kickbox.command im Ordner öffnen.";
+      return;
+    }
+    b.disabled = true; b.textContent = "Lese Kalender …"; msg.textContent = "";
+    fetch("/sync", { method: "POST", headers: { "X-Kickbox": "1" } })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) { location.reload(); return; }
+        var lines = String(res.output || "").split("\n").filter(function (l) { return l && l !== "Lese Kalender …"; });
+        msg.dataset.tone = "bad";
+        msg.textContent = lines.join(" ") || "Aktualisieren hat nicht geklappt.";
+        b.disabled = false; b.textContent = "Kalender aktualisieren";
+      }, function () {
+        msg.dataset.tone = "bad";
+        msg.textContent = "Helfer nicht erreichbar. Bitte Kickbox.command neu starten.";
+        b.disabled = false; b.textContent = "Kalender aktualisieren";
+      });
+  });
+
+
+  function setZoom(z) {
+    zoom = z;
+    $("z-near").setAttribute("aria-pressed", String(z === "near"));
+    $("z-full").setAttribute("aria-pressed", String(z === "full"));
+    try { localStorage.setItem("kbz", z); } catch (e) {}
+    drawCurve(current());
+  }
+  $("z-near").addEventListener("click", function () { setZoom("near"); });
+  $("z-full").addEventListener("click", function () { setZoom("full"); });
+  setZoom(zoom);
+
+  var rz = null;
+  if (window.ResizeObserver) {
+    var lastW = 0;
+    new ResizeObserver(function (entries) {
+      var w = Math.round(entries[0].contentRect.width);
+      if (w === lastW) return; lastW = w;
+      clearTimeout(rz); rz = setTimeout(function () { var d = current(); drawCurve(d); if (d.ready) { drawWeeks(d, weekBuckets(S, today)); renderExtras(d); } }, 60);
+    }).observe(document.querySelector(".wrap"));
+  }
+
+  renderAll();
+
+  // ---------- Speicher ----------
+  function useLocal() {
+    storeMode = "local";
+    var raw = null;
+    try { raw = localStorage.getItem("kickbox-state"); if (raw) S = sanitize(JSON.parse(raw)); } catch (e) {}
+    persist = function (obj) {
+      try { localStorage.setItem("kickbox-state", JSON.stringify(obj)); } catch (e) {}
+      return Promise.resolve();
+    };
+    // kickbox-data.js schreibt das Sync-Skript neben diese Datei. Der Kalender gilt als Wahrheit.
+    var file = window.KICKBOX_DATA;
+    if (file && file.config) {
+      var g = Number(file.config.goal), kg = Number(file.config.kg);
+      if (isFinite(g) && g >= 1) CFG.goal = Math.round(g);
+      if (isFinite(kg) && kg > 20) CFG.kg = kg;
+      if (Array.isArray(file.config.plans) && file.config.plans.length) {
+        CFG.plans = file.config.plans.slice(0, 2).map(function (pl, i) {
+          function n(v) { v = Number(v); return isFinite(v) && v >= 0 ? Math.round(v) : 0; }
+          return { name: String(pl.name || (i ? "Perspektive" : "Plan jetzt")).slice(0, 24), basics: n(pl.basics), all: n(pl.all), sparring: n(pl.sparring) };
+        });
+      }
+      var sp = file.config.spar || {};
+      ["all", "basics", "weight"].forEach(function (k) { var v = Number(sp[k]); if (isFinite(v) && v >= 0) CFG.spar[k] = v; });
+      if (!(CFG.spar.weight >= 1)) CFG.spar.weight = 1;
+    }
+    if (file && file.export) {
+      storeMode = "file";
+      var r = parseExport(JSON.stringify(file.export));
+      if (!r.error && r.exportedAt !== S.exportedAt) {
+        S.sessions = r.sessions; S.since = r.since; S.exportedAt = r.exportedAt; S.importedAt = r.exportedAt;
+      }
+      // Kranktage: aus dem Skript (ABSENCES) und aus Kalender-Terminen wie "Krank"
+      S.absences = cleanAbsences([].concat(file.absences || [], (file.export && file.export.absences) || []));
+      if (file.base) {
+        S.baseSessions = Number(file.base.sessions) || 0;
+        S.baseHours = Number(file.base.hours) || 0;
+      }
+      persist(S);
+    }
+    loadState = "ok";
+    renderAll();
+  }
+
+  var claudeApi = window.claude;
+  if (!claudeApi || typeof claudeApi.use !== "function") { useLocal(); return; }
+
+  claudeApi.use("user").then(function (user) {
+    if (!user) return;
+    user.isOwner().then(function (own) {
+      if (own === false) {
+        document.querySelectorAll(".owner-only").forEach(function (n) { n.hidden = true; });
+        document.querySelector(".grid2").classList.add("single");
+      }
+    }, function () {});
+  }, function () {});
+
+  claudeApi.use("db").then(function (db) {
+    if (!db) { useLocal(); return; }
+    storeMode = "db";
+    var ref = db.doc("kickbox/state");
+    persist = function (obj) {
+      var body = { sessions: obj.sessions, baseSessions: obj.baseSessions, baseHours: obj.baseHours,
+        since: obj.since, exportedAt: obj.exportedAt, importedAt: obj.importedAt, v: 1 };
+      return ref.set(body).catch(function (e) {
+        if (e && e.code === "unavailable") {
+          return new Promise(function (res) { setTimeout(res, 400 + Math.random() * 600); }).then(function () { return ref.set(body); });
+        }
+        throw e;
+      });
+    };
+    var timer = setTimeout(function () { if (loadState === "wait") { loadState = "slow"; renderStatus(); } }, 10000);
+    ref.onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); loadState = "ok"; }
+      else if (loadState === "wait") loadState = "ok";
+      S = sanitize(snap.exists ? snap.data() : null);
+      renderAll();
+    }, function () {
+      clearTimeout(timer);
+      loadState = "bad";
+      renderStatus();
+    });
+  }, function () { useLocal(); });
+})();
+</script>
+
+</body></html>
