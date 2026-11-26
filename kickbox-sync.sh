@@ -32,6 +32,11 @@ BODY_KG=75                                     # Körpergewicht für die Kalorie
 #   "RPE 7"     wie anstrengend (0–10), am besten 10 Minuten nach dem Training
 #   "Sparring"  markiert einen reinen Sparring-Kurs (geht auch im Titel)
 
+# Eigene Werte (Startwerte, Krankheitszeiten, Online-Link) in kickbox.local.sh
+# neben diesem Skript überschreiben die Voreinstellungen oben. Die Datei bleibt lokal.
+SCRIPT_HOME="$(cd "$(dirname "$0")" && pwd)"
+[ -f "$SCRIPT_HOME/kickbox.local.sh" ] && . "$SCRIPT_HOME/kickbox.local.sh"
+
 MODE="local"
 if [ "${1:-}" = "--online" ]; then MODE="online"; shift; fi
 SINCE="${1:-2026-09-11}"                       # ab hier steht jede Einheit im Kalender
